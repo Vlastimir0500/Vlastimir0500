@@ -1,0 +1,47 @@
+name: Refresh ECB reference rates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 16 * * 1-5'
+
+permissions: {}
+
+concurrency:
+  group: profile-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Fetch verified ECB reference rates and render snapshot
+        run: python3 scripts/generate_ticker.py --refresh
+      - name: Rebuild and verify profile
+        run: |
+          python3 scripts/build_readme.py
+          python3 scripts/build_readme.py --check
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          for folder in ["markets", "terminal"]:
+              for svg in Path("assets", folder).glob("*.svg"):
+                  ElementTree.parse(svg)
+          PY
+      - name: Commit changed observations
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git add -- data/markets.json assets/markets assets/terminal README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh ECB reference observations'
+          git push origin "HEAD:refs/heads/$BRANCH"
