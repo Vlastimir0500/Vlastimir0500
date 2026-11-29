@@ -1,0 +1,44 @@
+{
+  "handle": "Vlastimir0500",
+  "name": "Vlastimir",
+  "release": "2.0",
+  "github": "https://github.com/Vlastimir0500",
+  "portfolio": "https://vlastimir0500.github.io/",
+  "inventory": [
+    [
+      "SystemVerilog",
+      "Protocol control and capture in MORPH",
+      "morph"
+    ],
+    [
+      "cocotb",
+      "RTL simulation and regression tests",
+      "morph"
+    ],
+    [
+      "KLayout",
+      "Inspecting routed silicon geometry",
+      "morph"
+    ],
+    [
+      "scikit-learn",
+      "Estimating prediction reliability under distribution shift",
+      "drst"
+    ],
+    [
+      "Qiskit",
+      "Quantum-assisted feature-selection experiments",
+      "qselect"
+    ],
+    [
+      "Python",
+      "Event-time market research and statistical analysis",
+      "hawkes"
+    ],
+    [
+      "JAX",
+      "Differentiating Monte Carlo payoff estimators",
+      "greeks"
+    ]
+  ]
+}

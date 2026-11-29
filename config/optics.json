@@ -1,0 +1,7 @@
+{
+  "camera_inclination_degrees": 81,
+  "roll_degrees": 8,
+  "black_hole": {"size": [720, 420], "frames": 44, "frame_ms": 100},
+  "portrait": {"size": [260, 220], "samples": 136, "display_side": 177},
+  "atlas": {"size": [790, 380], "frames": 48, "frame_ms": 110}
+}

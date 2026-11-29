@@ -1,0 +1,274 @@
+{
+  "source": "https://api.github.com",
+  "repos": [
+    {
+      "name": "Adaptive-drst",
+      "html_url": "https://github.com/Vlastimir0500/Adaptive-drst",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-09-19T08:43:02Z"
+    },
+    {
+      "name": "connectome-two-factor-brain",
+      "html_url": "https://github.com/Vlastimir0500/connectome-two-factor-brain",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-09-07T03:42:34Z"
+    },
+    {
+      "name": "hawkes-ofi-market-microstructure",
+      "html_url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-09-04T02:58:25Z"
+    },
+    {
+      "name": "mc-ad-greeks",
+      "html_url": "https://github.com/Vlastimir0500/mc-ad-greeks",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-10-13T05:50:26Z"
+    },
+    {
+      "name": "MORPH",
+      "html_url": "https://github.com/Vlastimir0500/MORPH",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-11-20T11:27:00Z"
+    },
+    {
+      "name": "prompt-shield",
+      "html_url": "https://github.com/Vlastimir0500/prompt-shield",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "HTML",
+      "pushed_at": "2026-09-05T02:23:40Z"
+    },
+    {
+      "name": "Q-CyberSelect",
+      "html_url": "https://github.com/Vlastimir0500/Q-CyberSelect",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-09-18T04:08:53Z"
+    },
+    {
+      "name": "real-return-tail-index",
+      "html_url": "https://github.com/Vlastimir0500/real-return-tail-index",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-09-16T11:16:14Z"
+    },
+    {
+      "name": "trust-flywheel",
+      "html_url": "https://github.com/Vlastimir0500/trust-flywheel",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Rust",
+      "pushed_at": "2026-09-22T03:14:04Z"
+    },
+    {
+      "name": "Vlastimir0500",
+      "html_url": "https://github.com/Vlastimir0500/Vlastimir0500",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": null
+    },
+    {
+      "name": "Vlastimir0500.github.io",
+      "html_url": "https://github.com/Vlastimir0500/Vlastimir0500.github.io",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-11-22T14:45:39Z"
+    }
+  ],
+  "commits": [
+    {
+      "repo": "Vlastimir0500.github.io",
+      "date": "2026-11-22T14:45:34Z",
+      "title": "Upgrade cinematic portfolio with interactive experiences",
+      "url": "https://github.com/Vlastimir0500/Vlastimir0500.github.io/commit/9c85709c50f5f329bee96af624752123f688be61",
+      "sha": "9c85709c50f5f329bee96af624752123f688be61"
+    },
+    {
+      "repo": "MORPH",
+      "date": "2026-11-20T11:26:59Z",
+      "title": "Update README.md",
+      "url": "https://github.com/Vlastimir0500/MORPH/commit/1290ce43340776ee7572a82d46e6abbf18121240",
+      "sha": "1290ce43340776ee7572a82d46e6abbf18121240"
+    },
+    {
+      "repo": "mc-ad-greeks",
+      "date": "2026-10-13T05:50:22Z",
+      "title": "Add illustrated technical project README",
+      "url": "https://github.com/Vlastimir0500/mc-ad-greeks/commit/1a192f3934b30cb4919508de5cc45152c1260f93",
+      "sha": "1a192f3934b30cb4919508de5cc45152c1260f93"
+    },
+    {
+      "repo": "trust-flywheel",
+      "date": "2026-09-22T03:12:46Z",
+      "title": "implement temporal Bayesian trust core",
+      "url": "https://github.com/Vlastimir0500/trust-flywheel/commit/547b05ccf4ecf59e0ef029598886f9091ee16960",
+      "sha": "547b05ccf4ecf59e0ef029598886f9091ee16960"
+    },
+    {
+      "repo": "Adaptive-drst",
+      "date": "2026-09-19T08:42:59Z",
+      "title": "Upgrade Adaptive-DRST research README with visual architecture and results",
+      "url": "https://github.com/Vlastimir0500/Adaptive-drst/commit/4b16a6bb1c434d19ebd2a8fb788917e936308fe0",
+      "sha": "4b16a6bb1c434d19ebd2a8fb788917e936308fe0"
+    },
+    {
+      "repo": "Q-CyberSelect",
+      "date": "2026-09-18T04:08:51Z",
+      "title": "Redesign README with detailed professional documentation",
+      "url": "https://github.com/Vlastimir0500/Q-CyberSelect/commit/c496a5b85c4b4328c4aa2c6782383700f1c06b84",
+      "sha": "c496a5b85c4b4328c4aa2c6782383700f1c06b84"
+    },
+    {
+      "repo": "real-return-tail-index",
+      "date": "2026-09-16T11:16:14Z",
+      "title": "Update README.md",
+      "url": "https://github.com/Vlastimir0500/real-return-tail-index/commit/0c38eed231068964693e5ba3fdb2f223af0d3574",
+      "sha": "0c38eed231068964693e5ba3fdb2f223af0d3574"
+    },
+    {
+      "repo": "connectome-two-factor-brain",
+      "date": "2026-09-07T03:42:29Z",
+      "title": "Build multiscale cognitive brain and experimental framework",
+      "url": "https://github.com/Vlastimir0500/connectome-two-factor-brain/commit/3f85a0319578a8f8c0c357ddc54164fd35438ca0",
+      "sha": "3f85a0319578a8f8c0c357ddc54164fd35438ca0"
+    },
+    {
+      "repo": "prompt-shield",
+      "date": "2026-09-05T02:23:40Z",
+      "title": "Merge pull request #3 from Rattandeep0500/docs/add-contributing-guide",
+      "url": "https://github.com/Vlastimir0500/prompt-shield/commit/71451eaf729b5fedd68329c624d827991f679ee4",
+      "sha": "71451eaf729b5fedd68329c624d827991f679ee4"
+    },
+    {
+      "repo": "hawkes-ofi-market-microstructure",
+      "date": "2026-09-04T02:58:25Z",
+      "title": "Update README.md",
+      "url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure/commit/656c923b51d36735bba496909d992b6894aa7116",
+      "sha": "656c923b51d36735bba496909d992b6894aa7116"
+    }
+  ],
+  "releases": [],
+  "calendar": {
+    "source": "https://github.com/users/Vlastimir0500/contributions?from=2026-08-30&to=2026-11-28",
+    "scope": "GitHub profile contributions",
+    "days": {
+      "2026-08-30": 9,
+      "2026-08-31": 5,
+      "2026-09-01": 8,
+      "2026-09-02": 6,
+      "2026-09-03": 12,
+      "2026-09-04": 9,
+      "2026-09-05": 7,
+      "2026-09-06": 2,
+      "2026-09-07": 6,
+      "2026-09-08": 2,
+      "2026-09-09": 1,
+      "2026-09-10": 1,
+      "2026-09-11": 5,
+      "2026-09-12": 5,
+      "2026-09-13": 18,
+      "2026-09-14": 20,
+      "2026-09-15": 10,
+      "2026-09-16": 20,
+      "2026-09-17": 5,
+      "2026-09-18": 6,
+      "2026-09-19": 13,
+      "2026-09-20": 0,
+      "2026-09-21": 0,
+      "2026-09-22": 2,
+      "2026-09-23": 0,
+      "2026-09-24": 0,
+      "2026-09-25": 0,
+      "2026-09-26": 0,
+      "2026-09-27": 0,
+      "2026-09-28": 0,
+      "2026-09-29": 0,
+      "2026-09-30": 0,
+      "2026-10-01": 0,
+      "2026-10-02": 1,
+      "2026-10-03": 0,
+      "2026-10-04": 0,
+      "2026-10-05": 0,
+      "2026-10-06": 0,
+      "2026-10-07": 0,
+      "2026-10-08": 0,
+      "2026-10-09": 0,
+      "2026-10-10": 0,
+      "2026-10-11": 5,
+      "2026-10-12": 7,
+      "2026-10-13": 7,
+      "2026-10-14": 0,
+      "2026-10-15": 0,
+      "2026-10-16": 0,
+      "2026-10-17": 0,
+      "2026-10-18": 0,
+      "2026-10-19": 0,
+      "2026-10-20": 0,
+      "2026-10-21": 0,
+      "2026-10-22": 0,
+      "2026-10-23": 0,
+      "2026-10-24": 0,
+      "2026-10-25": 0,
+      "2026-10-26": 0,
+      "2026-10-27": 0,
+      "2026-10-28": 0,
+      "2026-10-29": 10,
+      "2026-10-30": 5,
+      "2026-10-31": 4,
+      "2026-11-01": 4,
+      "2026-11-02": 4,
+      "2026-11-03": 3,
+      "2026-11-04": 0,
+      "2026-11-05": 0,
+      "2026-11-06": 0,
+      "2026-11-07": 0,
+      "2026-11-08": 2,
+      "2026-11-09": 0,
+      "2026-11-10": 0,
+      "2026-11-11": 0,
+      "2026-11-12": 0,
+      "2026-11-13": 0,
+      "2026-11-14": 0,
+      "2026-11-15": 2,
+      "2026-11-16": 5,
+      "2026-11-17": 2,
+      "2026-11-18": 4,
+      "2026-11-19": 5,
+      "2026-11-20": 2,
+      "2026-11-21": 2,
+      "2026-11-22": 1,
+      "2026-11-23": 0,
+      "2026-11-24": 0,
+      "2026-11-25": 0,
+      "2026-11-26": 0,
+      "2026-11-27": 0,
+      "2026-11-28": 0
+    }
+  },
+  "achievements": {
+    "names": [
+      "Pull Shark",
+      "Quickdraw",
+      "YOLO"
+    ],
+    "source": "https://github.com/Vlastimir0500?tab=achievements",
+    "observed_on": "2026-11-29"
+  },
+  "stale": false,
+  "last_success": "2026-11-29T01:56:00Z"
+}

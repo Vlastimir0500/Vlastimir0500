@@ -1,0 +1,187 @@
+{
+  "projects": [
+    {
+      "id": "morph",
+      "name": "MORPH",
+      "repo": "MORPH",
+      "category": "hardware",
+      "domain": "Digital design · protocol hardware",
+      "description": "A bounded digital recorder captures pin transitions. A host compiler translates representable schedules into instructions for cycle-exact replay.",
+      "architecture": "An eight-event capture buffer, a typed temporal intermediate representation, and a single-issue engine with 64 × 16-bit instruction memory.",
+      "result": "The frozen M6 baseline reports 321 passing Python tests, 31 passing RTL tests and two formal proofs. The exploded view uses top-cell routes extracted from a later physical-design run.",
+      "status": "M6 qualified in simulation and physical-design CI",
+      "url": "https://github.com/Vlastimir0500/MORPH",
+      "source": "https://github.com/Vlastimir0500/MORPH/blob/1290ce43340776ee7572a82d46e6abbf18121240/docs/MORPH_X_MASTER_SPEC.md",
+      "asset": "assets/projects/morph.svg",
+      "alt": "Exploded projection of four routed MORPH top-cell GDS layers, a Pulse Link self-test and schematic UART, SPI and I²C timing diagrams.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/MORPH/blob/1290ce43340776ee7572a82d46e6abbf18121240/README.md"
+        },
+        {
+          "label": "Instruction set",
+          "url": "https://github.com/Vlastimir0500/MORPH/blob/1290ce43340776ee7572a82d46e6abbf18121240/docs/isa_v2.md"
+        },
+        {
+          "label": "Routed artifact",
+          "url": "https://github.com/Vlastimir0500/MORPH/actions/runs/44727701671"
+        },
+        {
+          "label": "M6 baseline",
+          "url": "https://github.com/Vlastimir0500/MORPH/tree/morph-x-m6-v0.7"
+        }
+      ]
+    },
+    {
+      "id": "drst",
+      "name": "Adaptive-DRST",
+      "repo": "Adaptive-drst",
+      "category": "intelligence",
+      "domain": "Scientific ML · distribution shift",
+      "description": "Estimates which adsorption-capacity predictions will have larger errors when a model trained on lake water moves to a new water domain.",
+      "architecture": "A source-trained predictor and a separate reliability model rank target predictions for selective review.",
+      "result": "Strict predicted risk and absolute error have Spearman correlations of 0.651 on secondary effluent (140 conditions) and 0.784 on groundwater (142 conditions).",
+      "status": "Completed transfer experiments",
+      "url": "https://github.com/Vlastimir0500/Adaptive-drst",
+      "source": "https://github.com/Vlastimir0500/Adaptive-drst/blob/4b16a6bb1c434d19ebd2a8fb788917e936308fe0/results/water/biochar_ec/adaptive_drst_final/cross_domain_reliability_summary.csv",
+      "asset": "assets/projects/drst.svg",
+      "alt": "Measured secondary-effluent risk and error ranks, selective error at four coverage levels and an architectural view of the domain-adversarial control.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/Adaptive-drst/blob/4b16a6bb1c434d19ebd2a8fb788917e936308fe0/README.md"
+        },
+        {
+          "label": "Target predictions",
+          "url": "https://github.com/Vlastimir0500/Adaptive-drst/blob/4b16a6bb1c434d19ebd2a8fb788917e936308fe0/results/water/biochar_ec/adaptive_drst_final/secondary_effluent_target_predictions.csv"
+        },
+        {
+          "label": "Coverage curve",
+          "url": "https://github.com/Vlastimir0500/Adaptive-drst/blob/4b16a6bb1c434d19ebd2a8fb788917e936308fe0/results/water/biochar_ec/adaptive_drst_final/secondary_effluent_selective_curve.csv"
+        }
+      ]
+    },
+    {
+      "id": "qselect",
+      "name": "Q-CyberSelect",
+      "repo": "Q-CyberSelect",
+      "category": "security",
+      "domain": "Quantum optimization · feature selection",
+      "description": "Asks how much information four network features retain when a classifier starts with 42 predictors.",
+      "architecture": "A feature graph feeds a QUBO objective. QAOA selects a fixed-size subset, then a classifier is evaluated on a locked test split.",
+      "result": "The four-feature QAOA subset scored 0.8294 F1. A four-feature mutual-information baseline scored 0.9085 on the same test split.",
+      "status": "Locked benchmark published",
+      "url": "https://github.com/Vlastimir0500/Q-CyberSelect",
+      "source": "https://github.com/Vlastimir0500/Q-CyberSelect/blob/c496a5b85c4b4328c4aa2c6782383700f1c06b84/results/FINAL_TABLE_TEST_BENCHMARK.csv",
+      "asset": "assets/projects/qselect.svg",
+      "alt": "The four selected UNSW-NB15 predictors highlighted among the 42 inputs, with the measured F1 comparisons.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/Q-CyberSelect/blob/c496a5b85c4b4328c4aa2c6782383700f1c06b84/README.md"
+        },
+        {
+          "label": "Selected features",
+          "url": "https://github.com/Vlastimir0500/Q-CyberSelect/blob/c496a5b85c4b4328c4aa2c6782383700f1c06b84/results/FINAL_TABLE_SELECTED_FEATURES.csv"
+        }
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Prompt Shield",
+      "repo": "prompt-shield",
+      "category": "security",
+      "domain": "Language-model security · defensive analysis",
+      "description": "A browser-based research prototype presents risk scores, threat categories and explanations for untrusted prompt text.",
+      "architecture": "The documented scanner design combines rule-based and model-based analysis before producing a threat assessment and report.",
+      "result": "The repository documents the scanner and dashboard. It publishes no held-out detection benchmark in its README.",
+      "status": "Research prototype",
+      "url": "https://github.com/Vlastimir0500/prompt-shield",
+      "source": "https://github.com/Vlastimir0500/prompt-shield/blob/71451eaf729b5fedd68329c624d827991f679ee4/README.md",
+      "asset": "assets/projects/shield.svg",
+      "alt": "Architectural diagram showing prompt intake, parallel analysis, risk assessment and explanation.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/prompt-shield/blob/71451eaf729b5fedd68329c624d827991f679ee4/README.md"
+        }
+      ]
+    },
+    {
+      "id": "hawkes",
+      "name": "Hawkes–OFI Market Microstructure",
+      "repo": "hawkes-ofi-market-microstructure",
+      "category": "quantitative",
+      "domain": "Market microstructure · point processes",
+      "description": "Tests whether clustered BTCUSDT trade arrivals explain short-horizon mid-price returns beyond level-one order-flow imbalance.",
+      "architecture": "A reconstructed book supplies OFI. A bivariate Hawkes model estimates buy and sell intensities, with one entire capture held out per fold.",
+      "result": "Across three captures containing 39,442 trades, the reported mean held-out R² at one second was 1.12% for Hawkes pressure and −0.19% for OFI.",
+      "status": "Cross-capture study published",
+      "url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure",
+      "source": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure/blob/656c923b51d36735bba496909d992b6894aa7116/README.md",
+      "asset": "assets/projects/hawkes.svg",
+      "alt": "Historical candles and level-one order-flow imbalance reconstructed from BTCUSDT capture 04, with an illustrative event-intensity trace.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure/blob/656c923b51d36735bba496909d992b6894aa7116/README.md"
+        },
+        {
+          "label": "Historical capture",
+          "url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure/blob/656c923b51d36735bba496909d992b6894aa7116/data/live/capture_04.jsonl"
+        },
+        {
+          "label": "Leave-one-capture-out study",
+          "url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure/blob/656c923b51d36735bba496909d992b6894aa7116/experiments/leave_one_capture_out.py"
+        }
+      ]
+    },
+    {
+      "id": "tails",
+      "name": "Real-Return Tail Index",
+      "repo": "real-return-tail-index",
+      "category": "quantitative",
+      "domain": "Extreme-value statistics · tail risk",
+      "description": "Studies when the tails of inflation-adjusted monthly S&P 500 returns admit a credible estimate.",
+      "architecture": "Rolling Hill estimates are combined with threshold diagnostics, bootstrap uncertainty and a reliability decision.",
+      "result": "The study aligns 307 real-return observations and evaluates 188 rolling windows. Its reliability rule abstains in 71 windows.",
+      "status": "Empirical study and reproduction code published",
+      "url": "https://github.com/Vlastimir0500/real-return-tail-index",
+      "source": "https://github.com/Vlastimir0500/real-return-tail-index/blob/0c38eed231068964693e5ba3fdb2f223af0d3574/README.md",
+      "asset": "assets/projects/tails.svg",
+      "alt": "Illustrative heavy-tail density and Hill threshold diagnostic beside the published counts of left-heavy, right-heavy and symmetric windows.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/real-return-tail-index/blob/0c38eed231068964693e5ba3fdb2f223af0d3574/README.md"
+        },
+        {
+          "label": "Dynamic tail engine",
+          "url": "https://github.com/Vlastimir0500/real-return-tail-index/blob/0c38eed231068964693e5ba3fdb2f223af0d3574/experiments/real_data/dynamic_tail_engine.py"
+        }
+      ]
+    },
+    {
+      "id": "greeks",
+      "name": "Monte Carlo Greeks with Automatic Differentiation",
+      "repo": "mc-ad-greeks",
+      "category": "quantitative",
+      "domain": "Computational finance · numerical differentiation",
+      "description": "Compares sensitivity estimators for three European-style payoffs under geometric Brownian motion.",
+      "architecture": "An admissibility registry filters estimator choices before a JAX pilot measures variance and runtime. Analytical references test the estimates.",
+      "result": "For cash-digital Delta, the 30-replicate table gives RMSE 0.01876 for pathwise AD and 0.0000639 for the likelihood-ratio method.",
+      "status": "Reproducible benchmark and CLI",
+      "url": "https://github.com/Vlastimir0500/mc-ad-greeks",
+      "source": "https://github.com/Vlastimir0500/mc-ad-greeks/blob/1a192f3934b30cb4919508de5cc45152c1260f93/results/digital_delta_summary.csv",
+      "asset": "assets/projects/greeks.svg",
+      "alt": "Illustrative geometric Brownian paths, a synthetic rotating volatility smile and a European call differentiation graph beside measured error for two digital Delta estimators.",
+      "sources": [
+        {
+          "label": "Research notes",
+          "url": "https://github.com/Vlastimir0500/mc-ad-greeks/blob/1a192f3934b30cb4919508de5cc45152c1260f93/README.md"
+        }
+      ]
+    }
+  ]
+}

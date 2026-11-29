@@ -1,0 +1,12 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.gif binary
+*.png binary
+archive/README.pre-terminal.md -text -whitespace

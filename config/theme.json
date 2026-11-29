@@ -1,0 +1,38 @@
+{
+  "name": "Event Horizon Spectrum",
+  "colors": {
+    "black": "#020305",
+    "void": "#070A0F",
+    "surface": "#0C1119",
+    "graphite": "#161E29",
+    "border": "#263441",
+    "amber": "#FFB454",
+    "copper": "#E87838",
+    "ivory": "#FFF0D6",
+    "cyan": "#53E8D4",
+    "blue": "#1793D1",
+    "violet": "#A78BFA",
+    "positive": "#42E8A2",
+    "negative": "#FF637D",
+    "neutral": "#8292A8",
+    "energy": "#FFD166",
+    "wave": "#779CFF",
+    "primary": "#E6EDF5",
+    "secondary": "#A0AEC0",
+    "muted": "#65758A"
+  },
+  "mono": "'SFMono-Regular',Consolas,'Liberation Mono',monospace",
+  "sans": "'Segoe UI',Helvetica,Arial,sans-serif",
+  "layout": {
+    "width": 960,
+    "mobile_width": 420,
+    "side_width": 162,
+    "hero_width": 446,
+    "hero_height": 260
+  },
+  "motion": {
+    "scan_seconds": 12,
+    "cursor_seconds": 1.8,
+    "intro_seconds": 5.2
+  }
+}
