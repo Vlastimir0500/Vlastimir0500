@@ -4,15 +4,23 @@
     {
       "name": "Adaptive-drst",
       "html_url": "https://github.com/Vlastimir0500/Adaptive-drst",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-09-19T08:43:02Z"
     },
     {
+      "name": "apod-api",
+      "html_url": "https://github.com/Vlastimir0500/apod-api",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-11T07:21:27Z"
+    },
+    {
       "name": "connectome-two-factor-brain",
       "html_url": "https://github.com/Vlastimir0500/connectome-two-factor-brain",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-09-07T03:42:34Z"
@@ -24,6 +32,14 @@
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-09-04T02:58:25Z"
+    },
+    {
+      "name": "llvm-project",
+      "html_url": "https://github.com/Vlastimir0500/llvm-project",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "LLVM",
+      "pushed_at": "2026-12-11T11:56:23Z"
     },
     {
       "name": "mc-ad-greeks",
@@ -39,7 +55,15 @@
       "stars": 1,
       "forks": 0,
       "primary_language": "Python",
-      "pushed_at": "2026-12-03T15:06:45Z"
+      "pushed_at": "2026-12-11T16:30:53Z"
+    },
+    {
+      "name": "progpy",
+      "html_url": "https://github.com/Vlastimir0500/progpy",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-11T07:21:41Z"
     },
     {
       "name": "prompt-shield",
@@ -52,7 +76,7 @@
     {
       "name": "Q-CyberSelect",
       "html_url": "https://github.com/Vlastimir0500/Q-CyberSelect",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-09-18T04:08:53Z"
@@ -60,7 +84,7 @@
     {
       "name": "real-return-tail-index",
       "html_url": "https://github.com/Vlastimir0500/real-return-tail-index",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-09-16T11:16:14Z"
@@ -68,7 +92,7 @@
     {
       "name": "trust-flywheel",
       "html_url": "https://github.com/Vlastimir0500/trust-flywheel",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "primary_language": "Rust",
       "pushed_at": "2026-09-22T03:14:04Z"
@@ -84,13 +108,27 @@
     {
       "name": "Vlastimir0500.github.io",
       "html_url": "https://github.com/Vlastimir0500/Vlastimir0500.github.io",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "primary_language": "TypeScript",
       "pushed_at": "2026-11-22T14:45:39Z"
     }
   ],
   "commits": [
+    {
+      "repo": "MORPH",
+      "sha": "958614b4b82224006e5bf298905db2f79060d195",
+      "date": "2026-12-11T16:30:53Z",
+      "title": "Update README.md",
+      "url": "https://github.com/Vlastimir0500/MORPH/commit/958614b4b82224006e5bf298905db2f79060d195"
+    },
+    {
+      "repo": "llvm-project",
+      "sha": "346dad61ef768fd7049b05c84edd877ec328306d",
+      "date": "2026-12-11T11:55:32Z",
+      "title": "[DAG] Read constant pool vector elements directly (NFC) (#250588)",
+      "url": "https://github.com/Vlastimir0500/llvm-project/commit/346dad61ef768fd7049b05c84edd877ec328306d"
+    },
     {
       "repo": "Vlastimir0500.github.io",
       "sha": "9c85709c50f5f329bee96af624752123f688be61",
@@ -99,11 +137,11 @@
       "url": "https://github.com/Vlastimir0500/Vlastimir0500.github.io/commit/9c85709c50f5f329bee96af624752123f688be61"
     },
     {
-      "repo": "MORPH",
-      "sha": "1290ce43340776ee7572a82d46e6abbf18121240",
-      "date": "2026-11-20T11:26:59Z",
-      "title": "Update README.md",
-      "url": "https://github.com/Vlastimir0500/MORPH/commit/1290ce43340776ee7572a82d46e6abbf18121240"
+      "repo": "progpy",
+      "sha": "69d625fff76f554f83b43f4f3cc55d6b59eb0f0f",
+      "date": "2026-10-23T16:25:45Z",
+      "title": "removed pre-release",
+      "url": "https://github.com/Vlastimir0500/progpy/commit/69d625fff76f554f83b43f4f3cc55d6b59eb0f0f"
     },
     {
       "repo": "mc-ad-greeks",
@@ -139,6 +177,13 @@
       "date": "2026-09-16T11:16:14Z",
       "title": "Update README.md",
       "url": "https://github.com/Vlastimir0500/real-return-tail-index/commit/0c38eed231068964693e5ba3fdb2f223af0d3574"
+    },
+    {
+      "repo": "apod-api",
+      "sha": "90a9ca6be5faad936af33f33a2909f09fb23dbd6",
+      "date": "2026-09-14T20:11:03Z",
+      "title": "Merge pull request #174 from nasa/ADSTL-1549_APOD_Passthrough",
+      "url": "https://github.com/Vlastimir0500/apod-api/commit/90a9ca6be5faad936af33f33a2909f09fb23dbd6"
     },
     {
       "repo": "connectome-two-factor-brain",
@@ -262,9 +307,11 @@
       "2026-12-05": 0,
       "2026-12-06": 0,
       "2026-12-07": 0,
-      "2026-12-08": 0
+      "2026-12-08": 0,
+      "2026-12-09": 0,
+      "2026-12-10": 0
     }
   },
   "stale": false,
-  "last_success": "2026-12-09T21:13:30Z"
+  "last_success": "2026-12-11T23:40:27Z"
 }

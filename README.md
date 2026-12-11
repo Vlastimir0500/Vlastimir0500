@@ -271,18 +271,18 @@ research/
   <img src="assets/activity/activity.svg" width="100%" alt="Public GitHub activity distribution, repository languages, stars and forks">
 </picture>
 
-11 public repositories · 5 received stars · 0 forks. GitHub recorded 170 contributions from 2026-09-13 through 2026-12-08.
+14 public repositories · 14 received stars · 0 forks. GitHub recorded 170 contributions from 2026-09-13 through 2026-12-10.
 
-GitHub data synchronized 2026-12-09 21:13 UTC. [Snapshot and calendar scope](data/activity.json)
+GitHub data synchronized 2026-12-11 23:40 UTC. [Snapshot and calendar scope](data/activity.json)
 
 [GitHub achievements](https://github.com/Vlastimir0500?tab=achievements) · Pull Shark, Quickdraw, YOLO
 
 ### Research intelligence feed
 
+- `2026-12-11`  Commit · MORPH · [Update README.md](https://github.com/Vlastimir0500/MORPH/commit/958614b4b82224006e5bf298905db2f79060d195)
+- `2026-12-11`  Commit · llvm-project · [&#91;DAG&#93; Read constant pool vector elements directly &#40;NFC&#41; &#40;&#35;250588&#41;](https://github.com/Vlastimir0500/llvm-project/commit/346dad61ef768fd7049b05c84edd877ec328306d)
 - `2026-11-22`  Commit · Vlastimir0500.github.io · [Upgrade cinematic portfolio with interactive experiences](https://github.com/Vlastimir0500/Vlastimir0500.github.io/commit/9c85709c50f5f329bee96af624752123f688be61)
-- `2026-11-20`  Commit · MORPH · [Update README.md](https://github.com/Vlastimir0500/MORPH/commit/1290ce43340776ee7572a82d46e6abbf18121240)
-- `2026-10-13`  Commit · mc-ad-greeks · [Add illustrated technical project README](https://github.com/Vlastimir0500/mc-ad-greeks/commit/1a192f3934b30cb4919508de5cc45152c1260f93)
-- `2026-09-22`  Commit · trust-flywheel · [implement temporal Bayesian trust core](https://github.com/Vlastimir0500/trust-flywheel/commit/547b05ccf4ecf59e0ef029598886f9091ee16960)
+- `2026-10-23`  Commit · progpy · [removed pre-release](https://github.com/Vlastimir0500/progpy/commit/69d625fff76f554f83b43f4f3cc55d6b59eb0f0f)
 
 <a name="singularity"></a>
 
