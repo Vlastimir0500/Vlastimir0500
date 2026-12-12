@@ -35,7 +35,7 @@
 </picture>
 </p>
 
-Observations dated 2026-12-10. The ticker compares consecutive ECB reference rates, quoted in foreign currency per euro. [Observations](data/markets.json) · [Source](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) · [Reuse terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html)
+Observations dated 2026-12-11. The ticker compares consecutive ECB reference rates, quoted in foreign currency per euro. [Observations](data/markets.json) · [Source](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) · [Reuse terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html)
 
 <a name="identity"></a>
 
