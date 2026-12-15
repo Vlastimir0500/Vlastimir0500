@@ -10,12 +10,36 @@
       "pushed_at": "2026-09-19T08:43:02Z"
     },
     {
+      "name": "aegis",
+      "html_url": "https://github.com/Vlastimir0500/aegis",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Swift",
+      "pushed_at": "2026-12-15T01:42:56Z"
+    },
+    {
+      "name": "amazon-braket-default-simulator-python",
+      "html_url": "https://github.com/Vlastimir0500/amazon-braket-default-simulator-python",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-12T16:12:16Z"
+    },
+    {
       "name": "apod-api",
       "html_url": "https://github.com/Vlastimir0500/apod-api",
       "stars": 1,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-12-11T07:21:27Z"
+    },
+    {
+      "name": "arrow",
+      "html_url": "https://github.com/Vlastimir0500/arrow",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "C++",
+      "pushed_at": "2026-12-12T16:15:05Z"
     },
     {
       "name": "connectome-two-factor-brain",
@@ -55,7 +79,23 @@
       "stars": 1,
       "forks": 0,
       "primary_language": "Python",
-      "pushed_at": "2026-12-11T16:30:53Z"
+      "pushed_at": "2026-12-12T06:30:42Z"
+    },
+    {
+      "name": "MORPH-Anime",
+      "html_url": "https://github.com/Vlastimir0500/MORPH-Anime",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-12T08:22:31Z"
+    },
+    {
+      "name": "oneTBB",
+      "html_url": "https://github.com/Vlastimir0500/oneTBB",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "C++",
+      "pushed_at": "2026-12-13T02:49:20Z"
     },
     {
       "name": "progpy",
@@ -116,11 +156,39 @@
   ],
   "commits": [
     {
+      "repo": "aegis",
+      "sha": "1733fcd5446b46bbabbe8c74cff581f66857664e",
+      "date": "2026-12-15T01:42:54Z",
+      "title": "Read a Mac static text's value when its accessibility label is empty",
+      "url": "https://github.com/Vlastimir0500/aegis/commit/1733fcd5446b46bbabbe8c74cff581f66857664e"
+    },
+    {
+      "repo": "MORPH-Anime",
+      "sha": "17c704730d9e8a50cd7ef1e5167f907d5b5d01c3",
+      "date": "2026-12-12T08:22:27Z",
+      "title": "Wait for the film itself, not the canvas of the same name, in tests a…",
+      "url": "https://github.com/Vlastimir0500/MORPH-Anime/commit/17c704730d9e8a50cd7ef1e5167f907d5b5d01c3"
+    },
+    {
       "repo": "MORPH",
-      "sha": "958614b4b82224006e5bf298905db2f79060d195",
-      "date": "2026-12-11T16:30:53Z",
-      "title": "Update README.md",
-      "url": "https://github.com/Vlastimir0500/MORPH/commit/958614b4b82224006e5bf298905db2f79060d195"
+      "sha": "1d16eb1d21b942b7d88c260eb3346a5f6a50e4b9",
+      "date": "2026-12-12T02:51:02Z",
+      "title": "privacy: add identity hooks and scan compressed content in the audit",
+      "url": "https://github.com/Vlastimir0500/MORPH/commit/1d16eb1d21b942b7d88c260eb3346a5f6a50e4b9"
+    },
+    {
+      "repo": "oneTBB",
+      "sha": "15c12ba92ed93343bfd67ca062a0bd1c18bc4178",
+      "date": "2026-12-12T02:45:03Z",
+      "title": "Add additional exception handling test and fix for resource_limited_n…",
+      "url": "https://github.com/Vlastimir0500/oneTBB/commit/15c12ba92ed93343bfd67ca062a0bd1c18bc4178"
+    },
+    {
+      "repo": "arrow",
+      "sha": "d74964a344af7891ae101f756633555f161d4b42",
+      "date": "2026-12-11T22:51:58Z",
+      "title": "GH-49196: [Python][Annotations] Filesystems (#49203)",
+      "url": "https://github.com/Vlastimir0500/arrow/commit/d74964a344af7891ae101f756633555f161d4b42"
     },
     {
       "repo": "llvm-project",
@@ -128,6 +196,13 @@
       "date": "2026-12-11T11:55:32Z",
       "title": "[DAG] Read constant pool vector elements directly (NFC) (#250588)",
       "url": "https://github.com/Vlastimir0500/llvm-project/commit/346dad61ef768fd7049b05c84edd877ec328306d"
+    },
+    {
+      "repo": "amazon-braket-default-simulator-python",
+      "sha": "bb301840b48f03c1957c5b3e775b9f49b3679cec",
+      "date": "2026-11-23T17:16:08Z",
+      "title": "update development version to v1.43.3.dev0",
+      "url": "https://github.com/Vlastimir0500/amazon-braket-default-simulator-python/commit/bb301840b48f03c1957c5b3e775b9f49b3679cec"
     },
     {
       "repo": "Vlastimir0500.github.io",
@@ -221,13 +296,6 @@
     "source": "https://api.github.com/graphql",
     "scope": "GitHub profile contributions",
     "days": {
-      "2026-09-13": 18,
-      "2026-09-14": 20,
-      "2026-09-15": 10,
-      "2026-09-16": 20,
-      "2026-09-17": 5,
-      "2026-09-18": 6,
-      "2026-09-19": 13,
       "2026-09-20": 0,
       "2026-09-21": 0,
       "2026-09-22": 2,
@@ -309,9 +377,13 @@
       "2026-12-07": 0,
       "2026-12-08": 0,
       "2026-12-09": 0,
-      "2026-12-10": 0
+      "2026-12-10": 0,
+      "2026-12-11": 19,
+      "2026-12-12": 9,
+      "2026-12-13": 1,
+      "2026-12-14": 19
     }
   },
   "stale": false,
-  "last_success": "2026-12-11T23:40:27Z"
+  "last_success": "2026-12-15T01:58:50Z"
 }
