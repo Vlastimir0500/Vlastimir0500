@@ -4,17 +4,6 @@
   "reuse_terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
   "history": [
     {
-      "date": "2026-11-16",
-      "rates": {
-        "USD": "1.1014",
-        "JPY": "175.78",
-        "GBP": "0.8345",
-        "CHF": "0.9244",
-        "CAD": "1.5734",
-        "INR": "103.452"
-      }
-    },
-    {
       "date": "2026-11-17",
       "rates": {
         "USD": "1.0989",
@@ -222,8 +211,19 @@
         "CAD": "1.5524",
         "INR": "100.004"
       }
+    },
+    {
+      "date": "2026-12-14",
+      "rates": {
+        "USD": "1.0754",
+        "JPY": "174.07",
+        "GBP": "0.83538",
+        "CHF": "0.9306",
+        "CAD": "1.5507",
+        "INR": "99.145"
+      }
     }
   ],
   "stale": false,
-  "last_success": "2026-12-12T08:26:55Z"
+  "last_success": "2026-12-15T13:00:29Z"
 }
