@@ -15,7 +15,7 @@
       "stars": 0,
       "forks": 0,
       "primary_language": "Swift",
-      "pushed_at": "2026-12-16T06:55:24Z"
+      "pushed_at": "2026-12-17T11:29:12Z"
     },
     {
       "name": "amazon-braket-default-simulator-python",
@@ -382,9 +382,11 @@
       "2026-12-12": 9,
       "2026-12-13": 1,
       "2026-12-14": 19,
-      "2026-12-15": 2
+      "2026-12-15": 2,
+      "2026-12-16": 0,
+      "2026-12-17": 0
     }
   },
   "stale": false,
-  "last_success": "2026-12-16T17:20:37Z"
+  "last_success": "2026-12-18T12:54:56Z"
 }
