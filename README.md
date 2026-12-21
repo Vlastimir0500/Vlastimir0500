@@ -271,17 +271,17 @@ research/
   <img src="assets/activity/activity.svg" width="100%" alt="Public GitHub activity distribution, repository languages, stars and forks">
 </picture>
 
-19 public repositories · 14 received stars · 0 forks. GitHub recorded 128 contributions from 2026-09-20 through 2026-12-17.
+19 public repositories · 15 received stars · 0 forks. GitHub recorded 127 contributions from 2026-09-27 through 2026-12-20.
 
-GitHub data synchronized 2026-12-18 12:54 UTC. [Snapshot and calendar scope](data/activity.json)
+GitHub data synchronized 2026-12-21 15:37 UTC. [Snapshot and calendar scope](data/activity.json)
 
 [GitHub achievements](https://github.com/Vlastimir0500?tab=achievements) · Pull Shark, Quickdraw, YOLO
 
 ### Research intelligence feed
 
+- `2026-12-21`  Commit · MORPH · [Delete docs](https://github.com/Vlastimir0500/MORPH/commit/da1780b08f0a520648df6046669482150785e0e4)
 - `2026-12-15`  Commit · aegis · [Read a Mac static text's value when its accessibility label is empty](https://github.com/Vlastimir0500/aegis/commit/1733fcd5446b46bbabbe8c74cff581f66857664e)
 - `2026-12-12`  Commit · MORPH-Anime · [Wait for the film itself, not the canvas of the same name, in tests a…](https://github.com/Vlastimir0500/MORPH-Anime/commit/17c704730d9e8a50cd7ef1e5167f907d5b5d01c3)
-- `2026-12-12`  Commit · MORPH · [privacy: add identity hooks and scan compressed content in the audit](https://github.com/Vlastimir0500/MORPH/commit/1d16eb1d21b942b7d88c260eb3346a5f6a50e4b9)
 - `2026-12-12`  Commit · oneTBB · [Add additional exception handling test and fix for resource&#95;limited&#95;n…](https://github.com/Vlastimir0500/oneTBB/commit/15c12ba92ed93343bfd67ca062a0bd1c18bc4178)
 
 <a name="singularity"></a>
