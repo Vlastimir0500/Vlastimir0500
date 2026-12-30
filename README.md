@@ -271,18 +271,18 @@ research/
   <img src="assets/activity/activity.svg" width="100%" alt="Public GitHub activity distribution, repository languages, stars and forks">
 </picture>
 
-27 public repositories · 15 received stars · 0 forks. GitHub recorded 134 contributions from 2026-10-04 through 2026-12-27.
+52 public repositories · 15 received stars · 0 forks. GitHub recorded 223 contributions from 2026-10-04 through 2026-12-29.
 
-GitHub data synchronized 2026-12-28 16:51 UTC. [Snapshot and calendar scope](data/activity.json)
+GitHub data synchronized 2026-12-30 14:27 UTC. [Snapshot and calendar scope](data/activity.json)
 
 [GitHub achievements](https://github.com/Vlastimir0500?tab=achievements) · Pull Shark, Quickdraw, YOLO
 
 ### Research intelligence feed
 
-- `2026-12-23`  Commit · HARK · [Merge pull request &#35;1962 from econ-ark/examples-ci-time](https://github.com/Vlastimir0500/HARK/commit/760e56a146d01cbfa0d4fa9212b96e13c67c3d8f)
-- `2026-12-22`  Commit · MORPH · [docs: refine MORPH programmable timing architecture documentation](https://github.com/Vlastimir0500/MORPH/commit/e5104e9e7d44d1c77405f868ea3bc299da9915de)
-- `2026-12-20`  Commit · TROPIC · [Update verification manifest and test results](https://github.com/Vlastimir0500/TROPIC/commit/193d1a9afb71c73c810addbc85749f69cb9e908b)
-- `2026-12-15`  Commit · aegis · [Read a Mac static text's value when its accessibility label is empty](https://github.com/Vlastimir0500/aegis/commit/1733fcd5446b46bbabbe8c74cff581f66857664e)
+- `2026-12-28`  Commit · dtale · [fix: allow the classes older pandas versions pickle](https://github.com/Vlastimir0500/dtale/commit/a5807972d5d2eadabd34ee0095df9b82f52d537c)
+- `2026-12-26`  Commit · dowhy · [Fix E-value scaling for linear regression when treatment&#95;value - cont…](https://github.com/Vlastimir0500/dowhy/commit/95ceb7a4296d1236699c8fd7c60b2072b4ac1491)
+- `2026-12-24`  Commit · ML4CO-Kit · [Fix pandas install for torch/numpy compatibility](https://github.com/Vlastimir0500/ML4CO-Kit/commit/b35c6376f23e32eb31227f13879290115342bada)
+- `2026-12-23`  Commit · causal-learn · [Merge pull request &#35;292 from py-why/fix/causal-discovery-maintenance](https://github.com/Vlastimir0500/causal-learn/commit/8510da9ae23c3f94513798736c61a5b86aa71015)
 
 <a name="singularity"></a>
 

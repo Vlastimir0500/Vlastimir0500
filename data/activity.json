@@ -2,6 +2,14 @@
   "source": "https://api.github.com/graphql",
   "repos": [
     {
+      "name": "adaptive-bayesian-reticulum",
+      "html_url": "https://github.com/Vlastimir0500/adaptive-bayesian-reticulum",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T16:36:43Z"
+    },
+    {
       "name": "Adaptive-drst",
       "html_url": "https://github.com/Vlastimir0500/Adaptive-drst",
       "stars": 1,
@@ -18,12 +26,28 @@
       "pushed_at": "2026-12-19T11:33:01Z"
     },
     {
+      "name": "AIX360",
+      "html_url": "https://github.com/Vlastimir0500/AIX360",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T09:53:06Z"
+    },
+    {
       "name": "amazon-braket-default-simulator-python",
       "html_url": "https://github.com/Vlastimir0500/amazon-braket-default-simulator-python",
       "stars": 0,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-12-12T16:12:16Z"
+    },
+    {
+      "name": "anesthetic",
+      "html_url": "https://github.com/Vlastimir0500/anesthetic",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-30T00:31:45Z"
     },
     {
       "name": "apod-api",
@@ -42,6 +66,22 @@
       "pushed_at": "2026-12-12T16:15:05Z"
     },
     {
+      "name": "async_kernel",
+      "html_url": "https://github.com/Vlastimir0500/async_kernel",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:43:25Z"
+    },
+    {
+      "name": "bayesian_tree",
+      "html_url": "https://github.com/Vlastimir0500/bayesian_tree",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T14:52:29Z"
+    },
+    {
       "name": "becquerel",
       "html_url": "https://github.com/Vlastimir0500/becquerel",
       "stars": 0,
@@ -50,12 +90,108 @@
       "pushed_at": "2026-12-28T05:33:22Z"
     },
     {
+      "name": "bigdecimal",
+      "html_url": "https://github.com/Vlastimir0500/bigdecimal",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:43:10Z"
+    },
+    {
+      "name": "causal-learn",
+      "html_url": "https://github.com/Vlastimir0500/causal-learn",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T09:53:04Z"
+    },
+    {
       "name": "connectome-two-factor-brain",
       "html_url": "https://github.com/Vlastimir0500/connectome-two-factor-brain",
       "stars": 1,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-09-07T03:42:34Z"
+    },
+    {
+      "name": "ConvoKit",
+      "html_url": "https://github.com/Vlastimir0500/ConvoKit",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Jupyter Notebook",
+      "pushed_at": "2026-12-29T10:12:49Z"
+    },
+    {
+      "name": "dowhy",
+      "html_url": "https://github.com/Vlastimir0500/dowhy",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T09:53:03Z"
+    },
+    {
+      "name": "dtale",
+      "html_url": "https://github.com/Vlastimir0500/dtale",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-29T17:08:53Z"
+    },
+    {
+      "name": "gluonts",
+      "html_url": "https://github.com/Vlastimir0500/gluonts",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T09:53:07Z"
+    },
+    {
+      "name": "granite-tsfm",
+      "html_url": "https://github.com/Vlastimir0500/granite-tsfm",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Jupyter Notebook",
+      "pushed_at": "2026-12-29T09:53:01Z"
+    },
+    {
+      "name": "hardcaml",
+      "html_url": "https://github.com/Vlastimir0500/hardcaml",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:43:01Z"
+    },
+    {
+      "name": "hardcaml_c",
+      "html_url": "https://github.com/Vlastimir0500/hardcaml_c",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:42:49Z"
+    },
+    {
+      "name": "hardcaml_circuits",
+      "html_url": "https://github.com/Vlastimir0500/hardcaml_circuits",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:46:32Z"
+    },
+    {
+      "name": "hardcaml_verify",
+      "html_url": "https://github.com/Vlastimir0500/hardcaml_verify",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:43:53Z"
+    },
+    {
+      "name": "hardcaml_xilinx",
+      "html_url": "https://github.com/Vlastimir0500/hardcaml_xilinx",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:30:59Z"
     },
     {
       "name": "HARK",
@@ -74,6 +210,30 @@
       "pushed_at": "2026-09-04T02:58:25Z"
     },
     {
+      "name": "heracles-ql",
+      "html_url": "https://github.com/Vlastimir0500/heracles-ql",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T16:48:53Z"
+    },
+    {
+      "name": "incr_map",
+      "html_url": "https://github.com/Vlastimir0500/incr_map",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "OCaml",
+      "pushed_at": "2026-12-29T15:43:45Z"
+    },
+    {
+      "name": "lcso",
+      "html_url": "https://github.com/Vlastimir0500/lcso",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Rust",
+      "pushed_at": "2026-12-29T16:03:45Z"
+    },
+    {
       "name": "llvm-project",
       "html_url": "https://github.com/Vlastimir0500/llvm-project",
       "stars": 1,
@@ -90,6 +250,14 @@
       "pushed_at": "2026-10-13T05:50:26Z"
     },
     {
+      "name": "ML4CO-Kit",
+      "html_url": "https://github.com/Vlastimir0500/ML4CO-Kit",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "C",
+      "pushed_at": "2026-12-29T10:07:59Z"
+    },
+    {
       "name": "MORPH",
       "html_url": "https://github.com/Vlastimir0500/MORPH",
       "stars": 1,
@@ -104,6 +272,14 @@
       "forks": 0,
       "primary_language": "TypeScript",
       "pushed_at": "2026-12-12T08:22:31Z"
+    },
+    {
+      "name": "netneurotools",
+      "html_url": "https://github.com/Vlastimir0500/netneurotools",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T10:01:07Z"
     },
     {
       "name": "oneTBB",
@@ -130,12 +306,20 @@
       "pushed_at": "2026-09-05T02:23:40Z"
     },
     {
-      "name": "pygsp",
-      "html_url": "https://github.com/Vlastimir0500/pygsp",
+      "name": "PyBloqs",
+      "html_url": "https://github.com/Vlastimir0500/PyBloqs",
       "stars": 0,
       "forks": 0,
       "primary_language": "Python",
-      "pushed_at": "2026-12-28T05:33:22Z"
+      "pushed_at": "2026-12-29T16:48:41Z"
+    },
+    {
+      "name": "pygmtools",
+      "html_url": "https://github.com/Vlastimir0500/pygmtools",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T10:13:25Z"
     },
     {
       "name": "PyHEADTAIL",
@@ -186,6 +370,14 @@
       "pushed_at": "2026-12-28T05:09:41Z"
     },
     {
+      "name": "treeffuser",
+      "html_url": "https://github.com/Vlastimir0500/treeffuser",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Jupyter Notebook",
+      "pushed_at": "2026-12-29T10:01:07Z"
+    },
+    {
       "name": "TROPIC",
       "html_url": "https://github.com/Vlastimir0500/TROPIC",
       "stars": 0,
@@ -200,6 +392,14 @@
       "forks": 0,
       "primary_language": "Rust",
       "pushed_at": "2026-09-22T03:14:04Z"
+    },
+    {
+      "name": "tslumen",
+      "html_url": "https://github.com/Vlastimir0500/tslumen",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-29T16:50:48Z"
     },
     {
       "name": "Vlastimir0500",
@@ -220,6 +420,34 @@
   ],
   "commits": [
     {
+      "repo": "dtale",
+      "sha": "a5807972d5d2eadabd34ee0095df9b82f52d537c",
+      "date": "2026-12-28T18:53:55Z",
+      "title": "fix: allow the classes older pandas versions pickle",
+      "url": "https://github.com/Vlastimir0500/dtale/commit/a5807972d5d2eadabd34ee0095df9b82f52d537c"
+    },
+    {
+      "repo": "dowhy",
+      "sha": "95ceb7a4296d1236699c8fd7c60b2072b4ac1491",
+      "date": "2026-12-26T10:16:45Z",
+      "title": "Fix E-value scaling for linear regression when treatment_value - cont…",
+      "url": "https://github.com/Vlastimir0500/dowhy/commit/95ceb7a4296d1236699c8fd7c60b2072b4ac1491"
+    },
+    {
+      "repo": "ML4CO-Kit",
+      "sha": "b35c6376f23e32eb31227f13879290115342bada",
+      "date": "2026-12-24T10:21:09Z",
+      "title": "Fix pandas install for torch/numpy compatibility",
+      "url": "https://github.com/Vlastimir0500/ML4CO-Kit/commit/b35c6376f23e32eb31227f13879290115342bada"
+    },
+    {
+      "repo": "causal-learn",
+      "sha": "8510da9ae23c3f94513798736c61a5b86aa71015",
+      "date": "2026-12-23T22:18:26Z",
+      "title": "Merge pull request #292 from py-why/fix/causal-discovery-maintenance",
+      "url": "https://github.com/Vlastimir0500/causal-learn/commit/8510da9ae23c3f94513798736c61a5b86aa71015"
+    },
+    {
       "repo": "HARK",
       "sha": "760e56a146d01cbfa0d4fa9212b96e13c67c3d8f",
       "date": "2026-12-23T20:50:20Z",
@@ -239,6 +467,13 @@
       "date": "2026-12-20T12:11:19Z",
       "title": "Update verification manifest and test results",
       "url": "https://github.com/Vlastimir0500/TROPIC/commit/193d1a9afb71c73c810addbc85749f69cb9e908b"
+    },
+    {
+      "repo": "gluonts",
+      "sha": "28fc169753f3f61c6a6d2e7d4cc45181362128e8",
+      "date": "2026-12-18T14:52:23Z",
+      "title": "Remove R models (gluonts.ext.r_forecast) (#3388)",
+      "url": "https://github.com/Vlastimir0500/gluonts/commit/28fc169753f3f61c6a6d2e7d4cc45181362128e8"
     },
     {
       "repo": "aegis",
@@ -283,6 +518,13 @@
       "url": "https://github.com/Vlastimir0500/SMCPy/commit/0dac0a73e678a6a106950d7344b79bac07ce01ea"
     },
     {
+      "repo": "granite-tsfm",
+      "sha": "4033eaee2c5548016bdb7b19f4ab60e4e0971532",
+      "date": "2026-12-08T13:53:32Z",
+      "title": "Merge pull request #566 from oj9o/fix/flowstate-decoder-quantiles",
+      "url": "https://github.com/Vlastimir0500/granite-tsfm/commit/4033eaee2c5548016bdb7b19f4ab60e4e0971532"
+    },
+    {
       "repo": "amazon-braket-default-simulator-python",
       "sha": "bb301840b48f03c1957c5b3e775b9f49b3679cec",
       "date": "2026-11-23T17:16:08Z",
@@ -297,6 +539,48 @@
       "url": "https://github.com/Vlastimir0500/Vlastimir0500.github.io/commit/9c85709c50f5f329bee96af624752123f688be61"
     },
     {
+      "repo": "hardcaml",
+      "sha": "d9da179ea12228a0e3f7c1358fedec2ab8971f73",
+      "date": "2026-11-03T17:53:45Z",
+      "title": "v0.18~preview.133.03+642",
+      "url": "https://github.com/Vlastimir0500/hardcaml/commit/d9da179ea12228a0e3f7c1358fedec2ab8971f73"
+    },
+    {
+      "repo": "hardcaml_verify",
+      "sha": "ce3230063351a78dab470489c24a0cc105f601a2",
+      "date": "2026-11-03T17:53:45Z",
+      "title": "v0.18~preview.133.03+642",
+      "url": "https://github.com/Vlastimir0500/hardcaml_verify/commit/ce3230063351a78dab470489c24a0cc105f601a2"
+    },
+    {
+      "repo": "bigdecimal",
+      "sha": "85cc4ed43ab96c926ea321a2302488f566fd004e",
+      "date": "2026-11-03T17:53:45Z",
+      "title": "v0.18~preview.133.03+642",
+      "url": "https://github.com/Vlastimir0500/bigdecimal/commit/85cc4ed43ab96c926ea321a2302488f566fd004e"
+    },
+    {
+      "repo": "hardcaml_c",
+      "sha": "9c48bf8ea12942b506a7d94dad0360be5b7ebb33",
+      "date": "2026-11-03T17:53:45Z",
+      "title": "v0.18~preview.133.03+642",
+      "url": "https://github.com/Vlastimir0500/hardcaml_c/commit/9c48bf8ea12942b506a7d94dad0360be5b7ebb33"
+    },
+    {
+      "repo": "async_kernel",
+      "sha": "4d06baffaeccdc271874b5adb595b477515853cb",
+      "date": "2026-11-03T17:53:45Z",
+      "title": "v0.18~preview.133.03+642",
+      "url": "https://github.com/Vlastimir0500/async_kernel/commit/4d06baffaeccdc271874b5adb595b477515853cb"
+    },
+    {
+      "repo": "incr_map",
+      "sha": "8abacaa17592c0a7224abbd6bfce3bc1d0ef3125",
+      "date": "2026-11-03T17:53:45Z",
+      "title": "v0.18~preview.133.03+642",
+      "url": "https://github.com/Vlastimir0500/incr_map/commit/8abacaa17592c0a7224abbd6bfce3bc1d0ef3125"
+    },
+    {
       "repo": "progpy",
       "sha": "69d625fff76f554f83b43f4f3cc55d6b59eb0f0f",
       "date": "2026-10-23T16:25:45Z",
@@ -309,6 +593,13 @@
       "date": "2026-10-19T11:44:47Z",
       "title": "Merge pull request #169 from ekatralis/new-python-fixes",
       "url": "https://github.com/Vlastimir0500/PyHEADTAIL/commit/dec5fd37dbc494e766b71bda874d218c6efc3974"
+    },
+    {
+      "repo": "ConvoKit",
+      "sha": "91a1df0143668d8e0017f932f97ac878e53b91fa",
+      "date": "2026-10-15T20:04:34Z",
+      "title": "ConvokitAI PR (#359)",
+      "url": "https://github.com/Vlastimir0500/ConvoKit/commit/91a1df0143668d8e0017f932f97ac878e53b91fa"
     },
     {
       "repo": "mc-ad-greeks",
@@ -360,6 +651,13 @@
       "url": "https://github.com/Vlastimir0500/connectome-two-factor-brain/commit/3f85a0319578a8f8c0c357ddc54164fd35438ca0"
     },
     {
+      "repo": "AIX360",
+      "sha": "0ce916f33b7e149c12dfdb85ae7dcad831fbc1f2",
+      "date": "2026-09-05T16:08:26Z",
+      "title": "Merge pull request #210 from vijay-arya/master",
+      "url": "https://github.com/Vlastimir0500/AIX360/commit/0ce916f33b7e149c12dfdb85ae7dcad831fbc1f2"
+    },
+    {
       "repo": "prompt-shield",
       "sha": "71451eaf729b5fedd68329c624d827991f679ee4",
       "date": "2026-09-05T02:23:40Z",
@@ -374,11 +672,39 @@
       "url": "https://github.com/Vlastimir0500/hawkes-ofi-market-microstructure/commit/656c923b51d36735bba496909d992b6894aa7116"
     },
     {
+      "repo": "anesthetic",
+      "sha": "783878fbdd36e6a6825fa744d477be9d998812b5",
+      "date": "2026-08-31T15:10:46Z",
+      "title": "Read only selected chain columns to reduce peak memory (#446)",
+      "url": "https://github.com/Vlastimir0500/anesthetic/commit/783878fbdd36e6a6825fa744d477be9d998812b5"
+    },
+    {
+      "repo": "netneurotools",
+      "sha": "49f83c023022ab606581cb10aec6a6282a306c48",
+      "date": "2026-07-31T22:48:38Z",
+      "title": "[REF] Refactor `mean_first_passage_time` (#185)",
+      "url": "https://github.com/Vlastimir0500/netneurotools/commit/49f83c023022ab606581cb10aec6a6282a306c48"
+    },
+    {
       "repo": "becquerel",
       "sha": "c8ef15ad07ac61533cf7531049dd616e1925f1e5",
       "date": "2026-07-29T19:50:12Z",
       "title": "Merge pull request #450 from arpitjain099/chore/element-validated-z-t…",
       "url": "https://github.com/Vlastimir0500/becquerel/commit/c8ef15ad07ac61533cf7531049dd616e1925f1e5"
+    },
+    {
+      "repo": "hardcaml_circuits",
+      "sha": "a91577f6cbaf0bca16aba201d90eaa03f199bb19",
+      "date": "2026-07-10T16:44:54Z",
+      "title": "v0.18~preview.130.106+341",
+      "url": "https://github.com/Vlastimir0500/hardcaml_circuits/commit/a91577f6cbaf0bca16aba201d90eaa03f199bb19"
+    },
+    {
+      "repo": "hardcaml_xilinx",
+      "sha": "266390f750b49a97a1030ff8d318adb664187170",
+      "date": "2026-07-10T16:44:54Z",
+      "title": "v0.18~preview.130.106+341",
+      "url": "https://github.com/Vlastimir0500/hardcaml_xilinx/commit/266390f750b49a97a1030ff8d318adb664187170"
     },
     {
       "repo": "torchquantum",
@@ -388,11 +714,32 @@
       "url": "https://github.com/Vlastimir0500/torchquantum/commit/8dc3255c51477dd4c28892049571df032c77e2ff"
     },
     {
-      "repo": "pygsp",
-      "sha": "4716b12c470c579e3f477f2d1c1d99752c73252d",
-      "date": "2025-09-11T21:49:01Z",
-      "title": "Fix (#119)",
-      "url": "https://github.com/Vlastimir0500/pygsp/commit/4716b12c470c579e3f477f2d1c1d99752c73252d"
+      "repo": "pygmtools",
+      "sha": "5b7b3f84a34528e455a6df6404822c306aa45dc1",
+      "date": "2026-06-05T02:28:25Z",
+      "title": "Fix GitHub stars badge",
+      "url": "https://github.com/Vlastimir0500/pygmtools/commit/5b7b3f84a34528e455a6df6404822c306aa45dc1"
+    },
+    {
+      "repo": "heracles-ql",
+      "sha": "bb6385cffa5b6081b8ecfb840394ce9f5c30e5fc",
+      "date": "2026-05-08T20:23:52Z",
+      "title": "rename firing_for to keep_firing_for (#10)",
+      "url": "https://github.com/Vlastimir0500/heracles-ql/commit/bb6385cffa5b6081b8ecfb840394ce9f5c30e5fc"
+    },
+    {
+      "repo": "PyBloqs",
+      "sha": "f49db333314c56b68d170417a40e06f19aad5de7",
+      "date": "2025-10-23T14:40:08Z",
+      "title": "Merge pull request #175 from man-group/rspencer01-v-1-4-3",
+      "url": "https://github.com/Vlastimir0500/PyBloqs/commit/f49db333314c56b68d170417a40e06f19aad5de7"
+    },
+    {
+      "repo": "treeffuser",
+      "sha": "6be21acdea928dfd1f284159f49cbfa8ff4ebd00",
+      "date": "2025-09-13T19:40:36Z",
+      "title": "Velezbeltran patch 3 (#121)",
+      "url": "https://github.com/Vlastimir0500/treeffuser/commit/6be21acdea928dfd1f284159f49cbfa8ff4ebd00"
     },
     {
       "repo": "scikit-beam",
@@ -400,6 +747,34 @@
       "date": "2025-08-27T21:59:47Z",
       "title": "bump main away from tag",
       "url": "https://github.com/Vlastimir0500/scikit-beam/commit/dbe344435f6b12749104b868f7e251624acee565"
+    },
+    {
+      "repo": "tslumen",
+      "sha": "d1738ed63c9ba8f2222cc6353630b42d9e1b9867",
+      "date": "2022-11-22T16:44:39Z",
+      "title": "Initial commit for tslumen",
+      "url": "https://github.com/Vlastimir0500/tslumen/commit/d1738ed63c9ba8f2222cc6353630b42d9e1b9867"
+    },
+    {
+      "repo": "lcso",
+      "sha": "4743e80c335ec13e24caca58c4141e9dd6e6177b",
+      "date": "2021-03-23T12:12:46Z",
+      "title": "removed duplicate files from src dir",
+      "url": "https://github.com/Vlastimir0500/lcso/commit/4743e80c335ec13e24caca58c4141e9dd6e6177b"
+    },
+    {
+      "repo": "bayesian_tree",
+      "sha": "718aecc68e7ea527380b8e299b4f7d69e86f7400",
+      "date": "2020-08-25T14:30:59Z",
+      "title": "Merge pull request #13 from AA42557-QUAD-DS/add-trading-script",
+      "url": "https://github.com/Vlastimir0500/bayesian_tree/commit/718aecc68e7ea527380b8e299b4f7d69e86f7400"
+    },
+    {
+      "repo": "adaptive-bayesian-reticulum",
+      "sha": "ebbd3173a5d6e29b8317965318bf9e1ea1de59a3",
+      "date": "2020-03-03T10:07:00Z",
+      "title": "v1.1.0",
+      "url": "https://github.com/Vlastimir0500/adaptive-bayesian-reticulum/commit/ebbd3173a5d6e29b8317965318bf9e1ea1de59a3"
     }
   ],
   "releases": [],
@@ -500,9 +875,11 @@
       "2026-12-24": 5,
       "2026-12-25": 0,
       "2026-12-26": 0,
-      "2026-12-27": 0
+      "2026-12-27": 0,
+      "2026-12-28": 16,
+      "2026-12-29": 73
     }
   },
   "stale": false,
-  "last_success": "2026-12-28T16:51:05Z"
+  "last_success": "2026-12-30T14:27:58Z"
 }
