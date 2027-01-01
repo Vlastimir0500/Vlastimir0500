@@ -1,0 +1,19 @@
+{
+  "history": 130,
+  "window": 64,
+  "featured": ["SPYx", "QQQx", "BTC"],
+  "instruments": [
+    {"symbol": "SPYx", "name": "S&P 500 TRACKER", "source": "kraken", "pair": "SPYxUSD", "tokenized": true, "unit": "$", "digits": 2},
+    {"symbol": "QQQx", "name": "NASDAQ-100 TRACKER", "source": "kraken", "pair": "QQQxUSD", "tokenized": true, "unit": "$", "digits": 2},
+    {"symbol": "BTC", "name": "BITCOIN / USD", "source": "kraken", "pair": "XBTUSD", "unit": "$", "digits": 1},
+    {"symbol": "ETH", "name": "ETHER / USD", "source": "kraken", "pair": "ETHUSD", "unit": "$", "digits": 2},
+    {"symbol": "NVDAx", "name": "NVIDIA TRACKER", "source": "kraken", "pair": "NVDAxUSD", "tokenized": true, "unit": "$", "digits": 2},
+    {"symbol": "AMDx", "name": "AMD TRACKER", "source": "kraken", "pair": "AMDxUSD", "tokenized": true, "unit": "$", "digits": 2},
+    {"symbol": "TSMx", "name": "TSMC TRACKER", "source": "kraken", "pair": "TSMxUSD", "tokenized": true, "unit": "$", "digits": 2},
+    {"symbol": "GLDx", "name": "GOLD TRACKER", "source": "kraken", "pair": "GLDxUSD", "tokenized": true, "unit": "$", "digits": 2},
+    {"symbol": "WTI", "name": "WTI CRUDE SPOT", "source": "fred", "series": "DCOILWTICO", "unit": "$", "digits": 2},
+    {"symbol": "US10Y", "name": "TREASURY 10Y PAR YIELD", "source": "treasury", "column": "10 Yr", "unit": "%", "digits": 2},
+    {"symbol": "US2Y", "name": "TREASURY 2Y PAR YIELD", "source": "treasury", "column": "2 Yr", "unit": "%", "digits": 2},
+    {"symbol": "USDINR", "name": "US DOLLAR / INDIAN RUPEE", "source": "ecb", "unit": "", "digits": 3}
+  ]
+}

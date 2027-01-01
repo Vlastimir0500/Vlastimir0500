@@ -1,3 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+node_modules/
+website/dist/
+assets/live/
+data/market_snapshot.json

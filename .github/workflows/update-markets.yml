@@ -1,47 +1,50 @@
-name: Refresh ECB reference rates
+name: Refresh market terminal
 
+# Writes only to the terminal-live branch, which always holds exactly one commit,
+# so refreshes never add history to main. Rendered artwork is untouched.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '43 16 * * 1-5'
+    - cron: '7,22,37,52 * * * *'
 
 permissions: {}
 
 concurrency:
-  group: profile-refresh-${{ github.ref }}
+  group: terminal-live
   cancel-in-progress: false
 
 jobs:
   refresh:
-    if: github.ref_type == 'branch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 6
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          ref: ${{ github.ref_name }}
-      - name: Fetch verified ECB reference rates and render snapshot
-        run: python3 scripts/generate_ticker.py --refresh
-      - name: Rebuild and verify profile
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Restore the last verified snapshot
         run: |
-          python3 scripts/build_readme.py
-          python3 scripts/build_readme.py --check
-          python3 - <<'PY'
-          from pathlib import Path
-          from xml.etree import ElementTree
-          for folder in ["markets", "terminal"]:
-              for svg in Path("assets", folder).glob("*.svg"):
-                  ElementTree.parse(svg)
-          PY
-      - name: Commit changed observations
-        env:
-          BRANCH: ${{ github.ref_name }}
+          mkdir -p live
+          if git fetch --depth=1 origin terminal-live; then
+            git show FETCH_HEAD:market_snapshot.json > live/market_snapshot.json || rm -f live/market_snapshot.json
+          fi
+      - name: Fetch observations
+        run: python3 pipeline/fetch_market_data.py --out live/market_snapshot.json
+      - name: Render panel, ticker and footer
         run: |
-          git add -- data/markets.json assets/markets assets/terminal README.md
-          if git diff --cached --quiet; then exit 0; fi
+          python3 pipeline/generate_market_charts.py --snapshot live/market_snapshot.json --out live
+          python3 pipeline/generate_terminal.py --only footer --out live
+      - name: Validate before publishing
+        run: python3 pipeline/validate_assets.py --live live
+      - name: Publish as a single commit
+        run: |
+          cp pipeline/live_readme.md live/README.md
+          cd live
+          git init -q -b terminal-live
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh ECB reference observations'
-          git push origin "HEAD:refs/heads/$BRANCH"
+          git add -A
+          git commit -qm "Market snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" terminal-live:terminal-live
+        env:
+          TOKEN: ${{ github.token }}
