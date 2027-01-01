@@ -19,4 +19,6 @@ if __name__ == "__main__":
             for k in range(SHARDS[s]):
                 if fr[k::SHARDS[s]]: out.append({"scene": s, "part": k, "frames": " ".join(map(str, fr[k::SHARDS[s]]))})
         print("matrix=" + json.dumps({"include": out}))
-    else: print("\n".join(f"{s} {' '.join(map(str, f))}" for s, f in missing(sys.argv[2:]).items() if f))
+    else:
+        for s, f in missing(sys.argv[2:]).items():
+            if f: print(s, *f)
