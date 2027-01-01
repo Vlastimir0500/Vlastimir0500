@@ -1,0 +1,22 @@
+name: Install Blender
+description: Blender 5.2.6 for Linux, checksum verified and cached, with the libraries it needs headless
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/blender.tar.xz
+        key: blender-5.2.6-linux-x64
+    - shell: bash
+      run: |
+        sum=cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e
+        cd ~
+        for i in 1 2 3 4 5; do
+          echo "$sum  blender.tar.xz" | sha256sum -c - && break
+          curl -fsSL --retry 5 --retry-all-errors -o blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.6-linux-x64.tar.xz || sleep 20
+        done
+        echo "$sum  blender.tar.xz" | sha256sum -c -
+        mkdir -p blender && tar -xJf blender.tar.xz -C blender --strip-components=1
+        for i in 1 2 3; do sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 python3-pil python3-numpy > /dev/null && break; sleep 15; done
+        echo "BLENDER=$HOME/blender/blender" >> "$GITHUB_ENV"
+        ~/blender/blender --version | head -1

@@ -1,0 +1,46 @@
+name: Render frames
+
+# Temporary: removed when the finished artwork is merged.
+on:
+  push:
+    branches: [research-terminal]
+    paths: ['render/cache/request-frames']
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: p
+        run: python3 render/plan_frames.py matrix | tee -a "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    name: ${{ matrix.scene }} ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/blender
+      - name: Render
+        env:
+          SCENE: ${{ matrix.scene }}
+          FRAMES: ${{ matrix.frames }}
+        run: bash render/cloud_render.sh "$SCENE" $FRAMES
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frames-${{ matrix.scene }}-${{ matrix.part }}
+          path: out
+          retention-days: 7
+          overwrite: true
