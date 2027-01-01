@@ -1,0 +1,203 @@
+name: Finish and deploy
+
+# Temporary: waits for the frame renders, repairs gaps, assembles, validates, merges and deploys. Nothing here needs another machine.
+on:
+  push:
+    branches: [research-terminal]
+    paths: ['render/cache/request-finish']
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  rehearse:
+    name: Rehearse assembly, merge and dispatch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -q -r render/requirements.txt
+      - name: Push the release tree to a copy of main
+        run: |
+          git push -q origin "$(git rev-parse origin/main):refs/heads/release-rehearsal"
+          bash render/release.sh release-rehearsal
+          git push -q origin --delete release-rehearsal
+      - name: Start a workflow with this token
+        run: gh workflow run update-markets.yml -R "$GITHUB_REPOSITORY" --ref research-terminal
+      - name: Composite and encode a short banner
+        run: |
+          mkdir -p t/land; for i in $(seq 0 9); do cp render/cache/land/0000.png t/land/000$i.png; done
+          time python render/banner.py t/land t/banner assets/fonts/Figtree.ttf --frames 0 1 2 3 4 5
+          time python render/encode.py banner t/banner --out t/assets
+          ls -l t/assets/banner
+      - run: python render/check_loops.py physics verify crypto quantum hardware
+  wait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash render/wait_for_renders.sh
+  repair:
+    needs: wait
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y python3-pil > /dev/null
+      - run: bash render/collect_frames.sh
+      - id: gaps
+        run: |
+          python3 render/plan_frames.py missing frames | tee gaps.txt
+          [ -s gaps.txt ] && echo "any=true" >> "$GITHUB_OUTPUT" || echo 'No frames are missing.'
+      - if: steps.gaps.outputs.any
+        uses: ./.github/actions/blender
+      - if: steps.gaps.outputs.any
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          while read -r scene list; do
+            mine=$(echo $list | tr ' ' '\n' | awk -v p="$PART" '(NR-1)%6==p' | tr '\n' ' ')
+            [ -z "$mine" ] || bash render/cloud_render.sh "$scene" $mine < /dev/null
+          done < gaps.txt
+      - if: always() && steps.gaps.outputs.any
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repaired-${{ matrix.part }}
+          path: out
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+  assemble:
+    needs: [repair, rehearse]
+    if: ${{ !cancelled() && needs.rehearse.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      actions: read
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/blender
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: python -m pip install -q -r requirements.txt -r render/requirements.txt
+      - run: bash render/collect_frames.sh
+      - name: Render any last missing frame here
+        run: |
+          python3 render/plan_frames.py missing frames | tee gaps.txt
+          while read -r scene list; do bash render/cloud_render.sh "$scene" $list < /dev/null; cp out/$scene/*.png frames/$scene/; done < gaps.txt
+          test -z "$(python3 render/plan_frames.py missing frames)"
+      - name: Neuroscience
+        run: python render/encode.py models neuro frames/neuro
+      - name: Banner
+        run: |
+          find frames/land -name '*.png' | while read -r f; do n=$(basename "$f" .png); [ $((10#$n % 4)) = 0 ] || rm "$f"; done
+          test "$(ls frames/land | wc -l)" = 75
+          python render/encode.py inbetween frames/land
+          python render/banner.py frames/land frames/banner assets/fonts/Figtree.ttf
+          test "$(ls frames/banner | wc -l)" = 300
+          python render/encode.py banner frames/banner
+      - name: Loops and frame counts
+        run: python render/check_loops.py
+      - name: Assets, README and unit tests
+        run: |
+          python pipeline/validate_assets.py
+          python pipeline/build_readme.py --check
+          python -m unittest discover -s tests
+      - name: Desktop and phone layout
+        run: |
+          python pipeline/fetch_market_data.py --out live/market_snapshot.json
+          python pipeline/generate_market_charts.py --snapshot live/market_snapshot.json --out live
+          python pipeline/generate_terminal.py --only footer --out live
+          python pipeline/validate_assets.py --live live
+          for i in 1 2 3; do python tests/check_layout.py google-chrome live layout.png && exit 0; sleep 10; done; exit 1
+      - name: Website
+        run: npm ci --ignore-scripts && npm run build
+        working-directory: website
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: finished-artwork
+          path: |
+            assets/banner
+            assets/models
+            layout.png
+          if-no-files-found: warn
+          retention-days: 30
+          overwrite: true
+      - id: commit
+        name: Commit the finished artwork
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/banner assets/models
+          git diff --cached --quiet || git commit -qm 'Add the finished banner and models'
+          for i in 1 2 3; do git push -q origin HEAD:refs/heads/research-terminal && break; git pull -q --rebase origin research-terminal; done
+          git fetch -q origin research-terminal; test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  release:
+    needs: assemble
+    if: ${{ !cancelled() && needs.assemble.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.assemble.outputs.commit }}
+          fetch-depth: 0
+      - name: Merge into main
+        run: bash render/release.sh main
+      - name: Run the site deployment and both refresh workflows on main
+        run: |
+          sleep 10
+          one() {
+            for try in 1 2 3; do
+              t=$(date -u +%Y-%m-%dT%H:%M:%SZ); sleep 2
+              gh workflow run "$1" -R "$GITHUB_REPOSITORY" --ref main || { sleep 20; continue; }
+              id=; for k in $(seq 1 20); do sleep 5; id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$1" --branch main --event workflow_dispatch --created ">=$t" --limit 1 --json databaseId --jq '.[0].databaseId // empty'); [ -n "$id" ] && break; done
+              [ -n "$id" ] && gh run watch "$id" -R "$GITHUB_REPOSITORY" --exit-status --interval 10 > /dev/null && { echo "$1 passed: $id"; return 0; }
+              echo "::warning::$1 attempt $try did not pass"; sleep 30
+            done; return 1
+          }
+          bad=0; for w in deploy-website.yml update-markets.yml update-portrait.yml validate-assets.yml; do one $w || bad=1; done; exit $bad
+      - name: Check what the public sees
+        run: |
+          site=https://vlastimir0500.github.io/Vlastimir0500/
+          for i in $(seq 1 30); do curl -fsSL "$site" -o site.html && break; sleep 10; done; grep -q '<title>Vlastimir' site.html
+          for f in $(grep -oE 'assets/[^"]+\.(js|css)' site.html) models/neuro.bin; do curl -fsS -o /dev/null "$site$f"; echo "ok $f"; done
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/README.md" -o r.md
+          for f in $(grep -oE '(src|srcset)="[^"]+"' r.md | sed -E 's/^[^"]*"//;s/"$//' | sort -u); do
+            case $f in http*) u=$f;; *) u=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$f;; esac
+            curl -fsS --retry 4 --retry-all-errors -o /dev/null "$u" && echo "ok $f" || { echo "::error::$f is not available"; exit 1; }
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows" --jq '.workflows[]|[.name,.state]|@tsv'

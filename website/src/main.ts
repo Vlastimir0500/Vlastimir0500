@@ -89,6 +89,6 @@ addEventListener('keydown', e => {
   const f = ({ F1: 'physics', F2: 'hardware', F3: 'markets' } as Record<string, string>)[e.key]; if (f) { e.preventDefault(); go(f); return; } if (e.target === input || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === '/') { e.preventDefault(); input.focus(); } else if (e.key === 'f') full(); else if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); paused = !paused; } else if (e.key === '[' || e.key === ']') go(VIEWS[(VIEWS.indexOf(view) + (e.key === ']' ? 1 : VIEWS.length - 1)) % VIEWS.length]);
 });
-$('note').textContent = 'Kraken public feed. Symbols ending in x are tokenized trackers that trade around the clock; they are not the index or the listed share. Yields, crude and USD/INR are daily official series.';
+$('note').textContent = 'Kraken public feed. Symbols ending in x are tokenized trackers that trade around the clock; they are not the index or the listed share. Dated values are official daily series from the U.S. Treasury, EIA and ECB.';
 say('Type help, or press F1, F2, F3.'); void open(location.hash.slice(1)); // the browser's own jump to #shell clears focus once loading ends, so wait for it
 const prompt = () => setTimeout(() => { if (location.hash === '#shell') input.focus(); }, 60); if (document.readyState === 'complete') prompt(); else addEventListener('load', prompt);

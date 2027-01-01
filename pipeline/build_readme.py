@@ -31,15 +31,15 @@ def build():
          link(SITE, vector("assets/terminal/nav-go", "45%", "VLASTIMIR &gt; INTERESTS, GO"), "Enter the terminal"),
          link("#physics", vector("assets/terminal/nav-f1", "17.5%", "F1 PHYSICS")), link("#systems", vector("assets/terminal/nav-f2", "18.125%", "F2 SYSTEMS")), link("#markets", vector("assets/terminal/nav-f3", "19.375%", "F3 MARKETS")),
          '<a name="markets"></a>', link("https://github.com/Vlastimir0500", vector("assets/portrait/portrait", "30.625%", "Amber dot-matrix portrait of @Vlastimir0500")),
-         link(SITE + "#markets", vector(LIVE + "market-panel", "69.375%", "Quantitative finance: daily candles, volume and moving averages for an S&amp;P 500 tracker, a Nasdaq-100 tracker and Bitcoin, stamped with the last refresh"), "Live charts"),
+         link(SITE + "#markets", vector(LIVE + "market-panel", "69.375%", "Quantitative finance: weekly candles and moving averages for the 10-year Treasury yield, WTI crude and USD/INR, stamped with the last check"), "Live charts"),
          link(SITE + "#markets", vector(LIVE + "ticker", "100%", "Market ticker, and world clocks at the last refresh"), "Live charts"), '<a name="physics"></a>']
     for k, (key, name, alt) in enumerate(MODELS):
         if k == 3: t.append('<a name="systems"></a>')
         t.append(link(f"{SITE}#{key}", raster(f"assets/models/{key}", "33.33%", f"{name}. {alt}"), f"{name}: open the interactive model"))
     t.append(link(SITE + "#shell", vector(LIVE + "footer", "100%", "vlastimir@github:~$ whoami, interests --list, date"), "Open the shell"))
-    note = ('<sub>Market data: daily bars from <a href="https://docs.kraken.com/api/docs/rest-api/get-ohlc-data">Kraken</a>; SPYx, QQQx and similar symbols are tokenized trackers, not the indices or shares themselves. '
-            'Yields: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">U.S. Treasury</a>. Crude: <a href="https://fred.stlouisfed.org/series/DCOILWTICO">EIA via FRED</a>. '
-            'USD/INR: derived from <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB</a> reference rates. '
+    note = ('<sub>Market data: official daily series from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">U.S. Treasury</a>, '
+            'the <a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm">U.S. Energy Information Administration</a> and the '
+            '<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a>; cross rates are derived. '
             '<a href="docs/ENGINEERING.md">How it is built</a> · <a href="docs/CREDITS.md">Credits</a></sub>')
     return f'<p align="center">{"".join(t)}</p>\n\n<p align="center">{note}</p>\n'
 

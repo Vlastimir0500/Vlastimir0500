@@ -54,7 +54,7 @@ export class Market {
   /** Daily official series come from the same snapshot that draws the README. */
   private async official() {
     try { const r = await fetch('https://raw.githubusercontent.com/Vlastimir0500/Vlastimir0500/terminal-live/market_snapshot.json'); if (!r.ok) return; const d = await r.json(); const esc = (s: string) => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-      this.daily = ['WTI', 'US10Y', 'US2Y', 'USDINR'].filter(k => d.instruments[k]).map(k => { const v = d.instruments[k], c = v.price - v.previous; return `<span>${k}<b>${v.unit === '$' ? '$' : ''}${num(+v.price, +v.digits)}${v.unit === '%' ? '%' : ''}</b><span class="${c < 0 ? 'dn' : 'up'}">${c >= 0 ? '+' : ''}${num(c, +v.digits)}</span><i>${esc(String(v.observed))}</i></span>`; }).join(''); this.tape(); } catch { /* the live feed still works */ }
+      this.daily = ['US10Y', 'US2Y', 'US30Y', 'WTI', 'BRENT', 'HHGAS', 'EURUSD', 'GBPUSD', 'USDJPY', 'USDINR'].filter(k => d.instruments[k]).map(k => { const v = d.instruments[k], c = v.price - v.previous; return `<span>${k}<b>${v.unit === '$' ? '$' : ''}${num(+v.price, +v.digits)}${v.unit === '%' ? '%' : ''}</b><span class="${c < 0 ? 'dn' : 'up'}">${c >= 0 ? '+' : ''}${num(c, +v.digits)}</span><i>${esc(String(v.observed))}</i></span>`; }).join(''); this.tape(); } catch { /* the live feed still works */ }
   }
   private tape() { $('tape').innerHTML = INSTRUMENTS.map(i => { const q = this.quotes.get(i.ws); return q ? `<span>${i.symbol}<b>${num(q.last, i.digits)}</b><span class="${q.pct < 0 ? 'dn' : 'up'}">${q.pct >= 0 ? '+' : ''}${q.pct.toFixed(2)}%</span></span>` : ''; }).join('') + this.daily; }
   private draw(message = '') {

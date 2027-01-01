@@ -13,7 +13,9 @@ runs:
         cd ~
         for i in 1 2 3 4 5; do
           echo "$sum  blender.tar.xz" | sha256sum -c - && break
-          curl -fsSL --retry 5 --retry-all-errors -o blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.6-linux-x64.tar.xz || sleep 20
+          for m in https://download.blender.org/release https://mirrors.ocf.berkeley.edu/blender/release https://mirror.clarkson.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release; do
+            curl -fsSL --retry 1 -o blender.tar.xz "$m/Blender5.2/blender-5.2.6-linux-x64.tar.xz" && break
+          done || sleep 20
         done
         echo "$sum  blender.tar.xz" | sha256sum -c -
         mkdir -p blender && tar -xJf blender.tar.xz -C blender --strip-components=1

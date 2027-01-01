@@ -31,17 +31,19 @@ The cortex needs `--brain FILE`, an extracted surface of the Colin27 template. `
 
 | Instrument | Source | Frequency |
 | --- | --- | --- |
-| BTC, ETH | Kraken public REST, daily bars | Each refresh |
-| SPYx, QQQx, NVDAx, AMDx, TSMx, GLDx | Kraken, tokenized trackers | Each refresh |
-| 2 and 10 year yields | U.S. Treasury par curve | Daily |
-| WTI | EIA spot price via FRED | Daily, a few days behind |
-| USD/INR | ECB reference rates | Daily |
+| 2, 10 and 30 year yields | U.S. Treasury par curve | Daily |
+| WTI, Brent, Henry Hub | EIA spot prices via FRED | Daily, a few days behind |
+| EUR/USD, GBP/USD, USD/JPY, USD/INR | ECB reference rates | Daily |
 
-The S&P 500, Nasdaq-100 and VIX index values are copyrighted and their owners restrict redistribution, so the terminal shows tokenized trackers that trade on a public venue and labels them as such. Their prices can differ from the funds and indices they follow.
+Only series whose publishers permit reuse are published here. Index values and exchange feeds are left out because their owners restrict redistribution or their terms could not be confirmed.
 
-The workflow asks for a refresh every 15 minutes. GitHub may start scheduled jobs late or skip them, and its image proxy may hold a copy for several minutes, so the panel prints the time of its last successful fetch. Changes are measured from the previous UTC close, or from the previous published observation for daily series. The chart labels its replay as historical and marks the latest bar separately.
+These sources publish one value a day and no volume. Each candle covers one ISO week: first, highest, lowest and last daily observation. It is not an intraday range. The bars under the candles show the weekly range. Nothing is interpolated.
 
-Each source fails on its own. A failed source keeps its last verified values, their original dates and a stale flag. If every exchange request fails, the panel turns red and keeps the old time. NYSE and LSE status follows rule-based calendars with holidays and early closes. Unscheduled closures are not known to it. No API key is used.
+The workflow asks for a refresh every 15 minutes and contacts each provider about once an hour. GitHub may start scheduled jobs late or skip them, and its image proxy may hold a copy for several minutes, so the panel prints the time of its last successful check. The chart labels its replay as historical and marks the latest observation with its date.
+
+Each source fails on its own. A failed source keeps its last verified values, their original dates and a stale flag. If every source fails, the panel turns red and keeps the old time. NYSE and LSE status follows rule-based calendars with holidays and early closes. Unscheduled closures are not known to it. No API key is used.
+
+The interactive site adds live charts. The visitor's own browser requests them from Kraken's public feed. They include tokenized trackers, whose prices can differ from the funds they follow.
 
 ## Portrait
 
