@@ -98,8 +98,8 @@ def panel(snap, out):
     when = datetime.fromisoformat(snap["last_success"].replace("Z", "+00:00")); W, H = 888, 384; x, y, w, h = 22, 138, 784, 186
     b = [rect(4, 4, W - 14, H - 8, "none", "line"), text(24, 35, "QUANTITATIVE FINANCE", 25, spacing=.6), path(f"M16 50H{W - 24}", "line", 1)]
     bad = age_label(snap) == "STALE"; col = "red" if bad else "green"
-    b.append(rect(W - 268, 14, 244, 27, "none", col, rx=4)); b.append(f'<circle cx="{W - 255}" cy="27.5" r="4.5" fill="{C[col]}" class="pu"/>')
-    b.append(text(W - 244, 33, ("STALE " if bad else "CHECKED ") + when.strftime("%d %b %H:%M UTC").upper(), 15.5, col))
+    b.append(rect(W - 284, 14, 260, 27, "none", col, rx=4)); b.append(f'<circle cx="{W - 271}" cy="27.5" r="4.5" fill="{C[col]}" class="pu"/>')
+    b.append(text(W - 260, 33, ("STALE " if bad else "CHECKED ") + when.strftime("%d %b %H:%M UTC").upper(), 15.5, col))
     lx = [24 + 126 * k for k in range(n)]
     for k, i in enumerate(ins):
         b.append(rect(lx[k], 62, 13, 13, SWATCH[k])); b.append(text(lx[k] + 22, 74.5, i["symbol"], 17, "dim" if n > 1 else "amber"))
@@ -111,7 +111,7 @@ def panel(snap, out):
                  + text(24, 113, px, 27, "white") + path(f"M{X2:.0f} {110 if d >= 0 else 96}l7 {-13 if d >= 0 else 13}l7 {13 if d >= 0 else -13}z", None, fill=c)
                  + text(X2 + 21, 111, f"{d:+,.{i['digits']}f}  {moved(i)}", 18, c)
                  + text(W - 26, 101, f"WEEK H {fmt(i['high'], i['digits'])}   L {fmt(i['low'], i['digits'])}", 14, "#C98F34", "end")
-                 + text(W - 26, 119, f"RANGE {fmt(i['range'], i['digits'])}", 14, "#C98F34", "end") + path(f"M{W - 300} 114h22", "amber", 2) + text(W - 272, 119, f"SMA{CONFIG['sma'][0]}W", 14, "amber") + path(f"M{W - 222} 114h22", "#8A6BFF", 2) + text(W - 194, 119, f"SMA{CONFIG['sma'][1]}W", 14, "#8A6BFF")
+                 + text(W - 26, 119, f"RANGE {fmt(i['range'], i['digits'])}", 14, "#C98F34", "end") + path(f"M{W - 318} 114h22", "amber", 2) + text(W - 290, 119, f"SMA{CONFIG['sma'][0]}W", 14, "amber") + path(f"M{W - 232} 114h22", "#8A6BFF", 2) + text(W - 204, 119, f"SMA{CONFIG['sma'][1]}W", 14, "#8A6BFF")
                  + g + f'<g class="q{k}">' + rect(x + 6, y + 5, 168, 19, "bg", "#54458A", sw=.8) + text(x + 13, y + 19, "HISTORICAL PLAYBACK", 13, "lavender") + "</g>" + f'<g class="t{k}">' + rect(x + 6, y + 5, 228, 19, "bg", "#5A5A60", sw=.8) + text(x + 13, y + 19, f"LATEST OBSERVED {i['observed']}", 13, "white") + "</g>" + "</g>")
     ny = snap["sessions"]["nyse"]; b.append(text(24, 366, "NYSE ", 14, "#C98F34")); sc = "green" if ny[0] == "OPEN" else "red" if ny[0] == "CLOSED" else "amber"
     b.append(text(24 + 5 * 14 * ADV, 366, f"{ny[0]} · {ny[1]}", 14, sc)); b.append(text(W - 26, 366, "OFFICIAL DAILY SERIES · US TREASURY · EIA · ECB", 14, "grey", "end"))

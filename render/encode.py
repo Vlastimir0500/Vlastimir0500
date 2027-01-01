@@ -3,6 +3,7 @@
 encode.py models NAME FRAMES_DIR | encode.py banner FRAMES_DIR | encode.py inbetween LAND_DIR
 """
 import argparse
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -30,7 +31,7 @@ def encode(frames, out, fps, crf, quality):
     h, w = frames[0].shape[:2]; out.parent.mkdir(parents=True, exist_ok=True); ff = imageio_ffmpeg.get_ffmpeg_exe(); raw = b"".join(f.tobytes() for f in frames)
     src = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"]
     color = ["-vf", "scale=out_color_matrix=bt709:out_range=tv", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-colorspace", "bt709"]
-    jobs = [src + color + ["-c:v", "libaom-av1", "-pix_fmt", "yuv420p", "-cpu-used", "4", "-crf", str(crf), "-b:v", "0", "-g", "9999", "-row-mt", "1", "-tiles", "2x1", "-threads", "8", "-loop", "0", str(out.with_suffix(".avif"))],
+    jobs = [src + color + ["-c:v", "libaom-av1", "-pix_fmt", "yuv420p", "-cpu-used", "4", "-crf", str(crf + int(os.environ.get("CRF_SHIFT", 0))), "-b:v", "0", "-g", "9999", "-row-mt", "1", "-tiles", "2x1", "-threads", "8", "-loop", "0", str(out.with_suffix(".avif"))],
             src + ["-vf", f"select=not(mod(n\\,2)),setpts=N/({fps / 2}*TB)", "-r", str(fps / 2), "-c:v", "libwebp_anim", "-pix_fmt", "yuv420p", "-quality", str(quality), "-compression_level", "3", "-loop", "0", str(out.with_suffix(".webp"))]]
     jobs = [j for j in jobs if Path(j[-1]).suffix in ONLY]
     ps = [subprocess.Popen(j, stdin=subprocess.PIPE) for j in jobs]
@@ -52,13 +53,13 @@ def models(name, d, out):
         big.append((c * (1 - lab) + amber * lab + .5).astype(np.uint8))
         s = cv2.resize(f[:, 50:550], (MW, 216), interpolation=cv2.INTER_AREA); m = np.zeros((MH, MW, 3), np.float32); k = 192 if len(LABEL[name]) == 2 else 216; m[:k] = s[:k] if k == 216 else cv2.resize(s, (MW, 216))[12:204]
         small.append((m * (1 - ml) + amber * ml + .5).astype(np.uint8))
-    encode(big, out / name, FPS, 34, 40); encode(small, out / f"{name}-mobile", FPS, 38, 32)
+    encode(big, out / name, FPS, 34, 40); encode(small, out / f"{name}-mobile", FPS, 34, 32)
 
 
 def banner(d, out):
     fr = read(d); encode(fr, out / "singularity", FPS, 33, 42)
     # mobile: a tighter crop with its own title, so the name stays legible at 340 CSS pixels
-    small = [cv2.resize(f, (720, 259), interpolation=cv2.INTER_AREA) for f in fr]; encode(small, out / "singularity-mobile", FPS, 37, 34)
+    small = [cv2.resize(f, (720, 259), interpolation=cv2.INTER_AREA) for f in fr]; encode(small, out / "singularity-mobile", FPS, 34, 34)
 
 
 def inbetween(d):

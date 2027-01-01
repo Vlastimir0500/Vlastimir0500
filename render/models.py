@@ -20,7 +20,6 @@ SAMPLES, BRAIN, SCALE = int(opt("--samples", 32)), opt("--brain", ""), int(opt("
 W, H, FPS, SECONDS = 600, 300, 15, 12.0
 N = int(FPS * SECONDS)
 TAU = 2 * math.pi
-EXPORT = opt("--export", "")                          # write browser geometry instead of rendering
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 
@@ -91,7 +90,6 @@ def set_co(o, v): o.data.vertices.foreach_set("co", np.asarray(v, np.float32).re
 class Tubes:
     """Many polylines as one tube mesh whose points and colours can be updated each frame."""
     def __init__(self, name, count, length, mat, parent=None, sides=6):
-        if EXPORT: sides = min(sides, 5)
         self.c, self.n, self.s = count, length, sides
         i, j, k = np.meshgrid(np.arange(count), np.arange(length - 1), np.arange(sides), indexing="ij")
         b = lambda j, k: (i * length + j) * sides + k % sides
@@ -109,16 +107,14 @@ class Tubes:
 
 
 def sphere(r, loc, mat, parent=None, seg=48):
-    if EXPORT: seg = max(10, seg // 2)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=r, location=loc); o = act()
     bpy.ops.object.shade_smooth(); o.data.materials.append(mat); o.parent = parent; return o
 
 
 def cyl(r, z0, z1, mat, parent=None, xy=(0, 0), seg=96, bevel=0.):
-    if EXPORT: seg, bevel = (max(6, seg // 2) if seg > 20 else max(5, seg * 3 // 5) if seg > 6 else 6), (bevel if r > .9 else 0.)
     bpy.ops.mesh.primitive_cylinder_add(vertices=seg, radius=r, depth=z1 - z0, location=(*xy, (z0 + z1) / 2)); o = act()
     if bevel:
-        b = o.modifiers.new("b", "BEVEL"); b.width = bevel; b.segments = 1 if EXPORT else 3; b.limit_method = "ANGLE"
+        b = o.modifiers.new("b", "BEVEL"); b.width = bevel; b.segments = 3; b.limit_method = "ANGLE"
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35)); o.data.materials.append(mat); o.parent = parent; return o
 
 
@@ -208,7 +204,7 @@ def neuro():
     d = np.load(BRAIN); V, F, depth = d["V"], d["F"], d["depth"]
     root = empty("root"); tilt = empty("tilt"); root.parent = tilt
     o = mesh("cortex", V, F, None or pbr("tmp", (1, 1, 1), 1), root)
-    dm = o.modifiers.new("d", "DECIMATE"); dm.ratio = .075 if EXPORT else .28; bpy.context.view_layer.objects.active = o; o.select_set(True)
+    dm = o.modifiers.new("d", "DECIMATE"); dm.ratio = .28; bpy.context.view_layer.objects.active = o; o.select_set(True)
     a = o.data.attributes.new("depth", "FLOAT", "POINT"); a.data.foreach_set("value", depth.astype(np.float32))
     bpy.ops.object.modifier_apply(modifier="d")
     sm = o.modifiers.new("s", "SMOOTH"); sm.factor = .5; sm.iterations = 7; bpy.ops.object.modifier_apply(modifier="s"); bpy.ops.object.shade_smooth()
@@ -250,7 +246,7 @@ def neuro():
         while r[-1] != s: r.append(prev[r[-1]])
         return np.array(r[::-1])
     paths = []
-    while len(paths) < (30 if EXPORT else 46):
+    while len(paths) < 46:
         s, g = rng.choice(outer, 2)
         if .35 < np.linalg.norm(P[s] - P[g]) < .95: paths.append(path(s, g))
     L = 80; pts = []  # smoothed and lifted slightly off the cortex
@@ -406,7 +402,7 @@ def crypto():
     b["Thin Film Thickness"].default_value = 420; b["Thin Film IOR"].default_value = 1.5
     from itertools import product
     # implicit surface by marching tetrahedra on a fixed grid, refined by Newton projection every frame
-    G = 46 if EXPORT else 66; ax = np.linspace(-1.62, 1.62, G)
+    G = 66; ax = np.linspace(-1.62, 1.62, G)
     X, Y, Z = np.meshgrid(ax, ax, ax, indexing="ij")
     def field(x, y, z, a):
         x, y, z = x * 1.66, y * 1.66, z * 1.66
@@ -516,29 +512,6 @@ def verify():
 
 # ---------------------------------------------------------------- render
 frame = globals()[NAME]()
-if EXPORT:
-    import json
-    import struct
-    frame(.25 if NAME == "hardware" else 0.)
-    if NAME == "hardware": S.objects["root"].rotation_euler = (0, 0, math.radians(45))
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); groups = {}
-    for o in S.objects:
-        if o.type != "MESH" or o.name.startswith("lattice"): continue
-        par = o.parent.name if o.parent else ""; layer = par if par in ("socket", "substrate", "die", "interconnect", "spreader") else ""
-        ev = o.evaluated_get(dg); me = ev.to_mesh(); me.calc_loop_triangles(); nv, nt = len(me.vertices), len(me.loop_triangles)
-        v = np.empty(nv * 3, np.float32); me.vertices.foreach_get("co", v); M = np.array((S.objects[layer].matrix_world.inverted() @ o.matrix_world) if layer else o.matrix_world); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
-        t = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("vertices", t)
-        col = np.zeros((nv, 3), np.float32); c = me.color_attributes.get("col")
-        if c: q = np.empty(nv * 4, np.float32); c.data.foreach_get("color", q); col = q.reshape(-1, 4)[:, :3]
-        mat = o.data.materials[0].name; key = (o.name if "tube" in o.keys() or mat.startswith("state") else mat, layer); g = groups.setdefault(key, dict(v=[], t=[], c=[], n=0, mat=mat, tube=list(o["tube"]) if "tube" in o.keys() else None, center=list(o.matrix_world.translation) if mat.startswith("state") else None, z=S.objects[layer].location.z if layer else 0.))
-        g["v"].append(v); g["t"].append(t + g["n"]); g["c"].append(col); g["n"] += nv; ev.to_mesh_clear()
-    blob, meta = b"", []
-    for (name, layer), g in groups.items():
-        v, t, c = np.concatenate(g["v"]), np.concatenate(g["t"]), np.concatenate(g["c"]); lo, hi = v.min(0), v.max(0); sp = np.maximum(hi - lo, 1e-6)
-        q = np.round((v - lo) / sp * 65535).astype("<u2").tobytes(); q += b"\0" * (-len(q) % 4); ix = t.astype("<u4").tobytes(); hc = bool(c.any()); cc = np.clip(c * 85, 0, 255).astype("u1").tobytes() if hc else b""; cc += b"\0" * (-len(cc) % 4)
-        meta.append(dict(name=name, material=g["mat"], layer=layer, z=g["z"], tube=g["tube"], center=g["center"], min=lo.tolist(), size=sp.tolist(), vertices=len(v), indices=len(t), position=len(blob), index=len(blob) + len(q), color=len(blob) + len(q) + len(ix) if hc else None)); blob += q + ix + cc
-    h = json.dumps(meta, separators=(",", ":")).encode(); h += b" " * (-len(h) % 4); Path(EXPORT).parent.mkdir(parents=True, exist_ok=True); Path(EXPORT).write_bytes(struct.pack("<I", len(h)) + h + blob)
-    print("EXPORT", NAME, len(meta), sum(m["vertices"] for m in meta), round(Path(EXPORT).stat().st_size / 1e6, 2), "MB", flush=True); sys.exit()
 w = bpy.data.worlds.new("black"); S.world = w; w.use_nodes = True
 bg, lp = w.node_tree.nodes["Background"], w.node_tree.nodes.new("ShaderNodeLightPath")
 sub = w.node_tree.nodes.new("ShaderNodeMath"); sub.operation = "SUBTRACT"; sub.inputs[0].default_value = 1.; mul = w.node_tree.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = .035

@@ -14,10 +14,6 @@ archive/README.pre-terminal.md -text -whitespace
 *.avif binary
 *.woff2 binary
 *.ttf binary
-*.bin binary
-*.ts text eol=lf
-*.css text eol=lf
-*.html text eol=lf
 render/cache/** -text
 *.sh text eol=lf
 *.npz binary

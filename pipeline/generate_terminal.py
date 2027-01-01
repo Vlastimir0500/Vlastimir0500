@@ -27,7 +27,7 @@ def nav(out):
         if i == 0:
             b += [text(36, 37.5, "VLASTIMIR", 21, spacing=.9), text(198, 37.5, ">", 21), text(238, 37.5, "INTERESTS", 21, spacing=.9), rect(402, 18, 70, 24, "go", rx=3, cls="g"), text(437, 36.8, "GO", 19, "bg", "middle"),
                   rect(490, 20, 11, 20, "amber", cls="b"), f'<rect x="0" y="9" width="46" height="{H - 18}" fill="{C["amber"]}" opacity="0" class="s" style="mix-blend-mode:screen"/>']
-            title = "Vlastimir, interests. Open the interactive terminal"
+            title = "Vlastimir, interests"
         else:
             k, label, color = KEYS[name]; x = 27 if i < 3 else 30
             b += [rect(x, 18, 54, 24, color, rx=3), text(x + 27, 36.6, k, 19, "white", "middle"), text(x + 72, 37.5, label, 21, spacing=.7)]; title = f"{k} {label.title()}"

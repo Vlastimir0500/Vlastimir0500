@@ -7,7 +7,6 @@ The README is a single paragraph of image tiles laid edge to edge. GitHub strips
 | `render/` | Offline artwork: black-hole ray tracer, terrain, astronaut scene, six models, encoder |
 | `pipeline/` | Market data, charts, portrait, navigation, footer, README builder, validator |
 | `assets/` | Rendered tiles and fonts |
-| `website/` | Interactive terminal: TypeScript, Three.js, GLSL |
 | `config/` | Instruments and the account whose avatar is drawn |
 | `terminal-live` branch | Market panel, ticker, footer and snapshot; one commit, replaced at each refresh |
 | `archive/` | Earlier READMEs |
@@ -25,7 +24,7 @@ blender -b --factory-startup -P render/models.py -- quantum frames/quantum 0 180
 python render/encode.py models quantum frames/quantum
 ```
 
-The cortex needs `--brain FILE`, an extracted surface of the Colin27 template. `--export FILE` writes the geometry used by the website.
+The cortex needs `--brain FILE`, an extracted surface of the Colin27 template.
 
 ## Market data
 
@@ -42,8 +41,6 @@ These sources publish one value a day and no volume. Each candle covers one ISO 
 The workflow asks for a refresh every 15 minutes and contacts each provider about once an hour. GitHub may start scheduled jobs late or skip them, and its image proxy may hold a copy for several minutes, so the panel prints the time of its last successful check. The chart labels its replay as historical and marks the latest observation with its date.
 
 Each source fails on its own. A failed source keeps its last verified values, their original dates and a stale flag. If every source fails, the panel turns red and keeps the old time. NYSE and LSE status follows rule-based calendars with holidays and early closes. Unscheduled closures are not known to it. No API key is used.
-
-The interactive site adds live charts. The visitor's own browser requests them from Kraken's public feed. They include tokenized trackers, whose prices can differ from the funds they follow.
 
 ## Portrait
 

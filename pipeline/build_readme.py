@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://vlastimir0500.github.io/Vlastimir0500/"
+PROFILE = "https://github.com/Vlastimir0500"
 LIVE = "https://raw.githubusercontent.com/Vlastimir0500/Vlastimir0500/terminal-live/"
 MOBILE = '(max-width: 767px)'
 MODELS = [("physics", "Computational Physics", "A curved spacetime well with orbiting test bodies and a passing gravitational wave"),
@@ -23,20 +23,20 @@ def vector(base, width, alt):
     return f'<picture><source media="{MOBILE}" srcset="{base}-mobile.svg"><img src="{base}.svg" width="{width}" align="top" alt="{alt}"></picture>'
 
 
-def link(url, inner, title=""): return f'<a href="{url}"' + (f' title="{title}"' if title else "") + f">{inner}</a>"
+def link(url, inner): return f'<a href="{url}">{inner}</a>'
 
 
 def build():
-    t = [link(SITE, raster("assets/banner/singularity", "100%", "Vlastimir. Computational Engineer &amp; Student Researcher. An astronaut on a lunar ridge watches a black hole and its turning accretion disk"), "Enter the terminal"),
-         link(SITE, vector("assets/terminal/nav-go", "45%", "VLASTIMIR &gt; INTERESTS, GO"), "Enter the terminal"),
+    t = [link(PROFILE, raster("assets/banner/singularity", "100%", "Vlastimir. Computational Engineer &amp; Student Researcher. An astronaut on a lunar ridge watches a black hole and its turning accretion disk")),
+         link("#physics", vector("assets/terminal/nav-go", "45%", "VLASTIMIR &gt; INTERESTS, GO")),
          link("#physics", vector("assets/terminal/nav-f1", "17.5%", "F1 PHYSICS")), link("#systems", vector("assets/terminal/nav-f2", "18.125%", "F2 SYSTEMS")), link("#markets", vector("assets/terminal/nav-f3", "19.375%", "F3 MARKETS")),
-         '<a name="markets"></a>', link("https://github.com/Vlastimir0500", vector("assets/portrait/portrait", "30.625%", "Amber dot-matrix portrait of @Vlastimir0500")),
-         link(SITE + "#markets", vector(LIVE + "market-panel", "69.375%", "Quantitative finance: weekly candles and moving averages for the 10-year Treasury yield, WTI crude and USD/INR, stamped with the last check"), "Live charts"),
-         link(SITE + "#markets", vector(LIVE + "ticker", "100%", "Market ticker, and world clocks at the last refresh"), "Live charts"), '<a name="physics"></a>']
+         '<a name="markets"></a>', link(PROFILE, vector("assets/portrait/portrait", "30.625%", "Amber dot-matrix portrait of @Vlastimir0500")),
+         link("#markets", vector(LIVE + "market-panel", "69.375%", "Quantitative finance: weekly candles and moving averages for the 10-year Treasury yield, WTI crude and USD/INR, stamped with the last check")),
+         link("#markets", vector(LIVE + "ticker", "100%", "Market ticker, and world clocks at the last refresh")), '<a name="physics"></a>']
     for k, (key, name, alt) in enumerate(MODELS):
         if k == 3: t.append('<a name="systems"></a>')
-        t.append(link(f"{SITE}#{key}", raster(f"assets/models/{key}", "33.33%", f"{name}. {alt}"), f"{name}: open the interactive model"))
-    t.append(link(SITE + "#shell", vector(LIVE + "footer", "100%", "vlastimir@github:~$ whoami, interests --list, date"), "Open the shell"))
+        t.append(link("#physics" if k < 3 else "#systems", raster(f"assets/models/{key}", "33.33%", f"{name}. {alt}")))
+    t.append(link(PROFILE, vector(LIVE + "footer", "100%", "vlastimir@github:~$ whoami, interests --list, date")))
     note = ('<sub>Market data: official daily series from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">U.S. Treasury</a>, '
             'the <a href="https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm">U.S. Energy Information Administration</a> and the '
             '<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a>; cross rates are derived. '

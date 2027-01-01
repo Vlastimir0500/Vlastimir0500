@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Gathers every frame artifact of this branch into frames/SCENE, cached frames first. Unreadable files are dropped.
 mkdir -p frames/neuro frames/land
-ids="$(gh run list -R "$GITHUB_REPOSITORY" --workflow render-frames.yml --branch research-terminal --limit 50 --json databaseId --jq '.[].databaseId') $GITHUB_RUN_ID"
+ids="$(gh run list -R "$GITHUB_REPOSITORY" --workflow render-frames.yml --branch research-terminal --limit 50 --json databaseId --jq '.[].databaseId')
+$(gh run list -R "$GITHUB_REPOSITORY" --workflow finish.yml --branch research-terminal --limit 50 --json databaseId --jq '.[].databaseId') $GITHUB_RUN_ID"
+ids=$(echo $ids | tr ' ' '\n' | sort -u)
 for id in $ids; do
   for a in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.name|test("^(frames|repaired)-"))|.name'); do
     for try in 1 2 3; do rm -rf "dl/$id/$a"; gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$a" -D "dl/$id/$a" && break; sleep 10; done

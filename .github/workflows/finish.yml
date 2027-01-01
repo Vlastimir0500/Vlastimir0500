@@ -1,6 +1,6 @@
-name: Finish and deploy
+name: Finish and merge
 
-# Temporary: waits for the frame renders, repairs gaps, assembles, validates, merges and deploys. Nothing here needs another machine.
+# Temporary: waits for the frame renders, repairs gaps, assembles, validates and merges the README into main. Nothing here needs another machine.
 on:
   push:
     branches: [research-terminal]
@@ -104,9 +104,6 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
       - run: python -m pip install -q -r requirements.txt -r render/requirements.txt
       - run: bash render/collect_frames.sh
       - name: Render any last missing frame here
@@ -115,7 +112,13 @@ jobs:
           while read -r scene list; do bash render/cloud_render.sh "$scene" $list < /dev/null; cp out/$scene/*.png frames/$scene/; done < gaps.txt
           test -z "$(python3 render/plan_frames.py missing frames)"
       - name: Neuroscience
-        run: python render/encode.py models neuro frames/neuro
+        run: |
+          python - <<'P'
+          import cv2, numpy as np
+          g = lambda k: cv2.imread(f"frames/neuro/{k % 180:04d}.png").astype(float); d = [abs(g(k) - g(k + 1)).mean() for k in range(180)]
+          print("source: seam", round(d[179], 2), "largest step", round(max(d[:179]), 2)); assert d[179] <= 1.35 * max(d[:179])
+          P
+          for s in 0 -4 -8 -12; do CRF_SHIFT=$s python render/encode.py models neuro frames/neuro; python render/check_loops.py neuro && exit 0; done; exit 1
       - name: Banner
         run: |
           find frames/land -name '*.png' | while read -r f; do n=$(basename "$f" .png); [ $((10#$n % 4)) = 0 ] || rm "$f"; done
@@ -123,7 +126,13 @@ jobs:
           python render/encode.py inbetween frames/land
           python render/banner.py frames/land frames/banner assets/fonts/Figtree.ttf
           test "$(ls frames/banner | wc -l)" = 300
-          python render/encode.py banner frames/banner
+          python - <<'P'
+          import cv2, numpy as np
+          from pathlib import Path
+          f = sorted(Path("frames/banner").glob("*.png")); g = [cv2.imread(str(p)).astype(np.float32) for p in f]; d = [float(abs(g[k] - g[(k + 1) % 300]).mean()) for k in range(300)]
+          print("source: seam", round(d[299], 2), "largest step", round(max(d[:299]), 2)); assert d[299] <= 1.35 * max(d[:299])
+          P
+          for s in 0 -4 -8 -12; do CRF_SHIFT=$s python render/encode.py banner frames/banner; python render/check_loops.py singularity && exit 0; done; exit 1
       - name: Loops and frame counts
         run: python render/check_loops.py
       - name: Assets, README and unit tests
@@ -138,9 +147,6 @@ jobs:
           python pipeline/generate_terminal.py --only footer --out live
           python pipeline/validate_assets.py --live live
           for i in 1 2 3; do python tests/check_layout.py google-chrome live layout.png && exit 0; sleep 10; done; exit 1
-      - name: Website
-        run: npm ci --ignore-scripts && npm run build
-        working-directory: website
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -177,7 +183,7 @@ jobs:
           fetch-depth: 0
       - name: Merge into main
         run: bash render/release.sh main
-      - name: Run the site deployment and both refresh workflows on main
+      - name: Run the refresh and validation workflows on main
         run: |
           sleep 10
           one() {
@@ -189,12 +195,9 @@ jobs:
               echo "::warning::$1 attempt $try did not pass"; sleep 30
             done; return 1
           }
-          bad=0; for w in deploy-website.yml update-markets.yml update-portrait.yml validate-assets.yml; do one $w || bad=1; done; exit $bad
+          bad=0; for w in update-markets.yml update-portrait.yml validate-assets.yml; do one $w || bad=1; done; exit $bad
       - name: Check what the public sees
         run: |
-          site=https://vlastimir0500.github.io/Vlastimir0500/
-          for i in $(seq 1 30); do curl -fsSL "$site" -o site.html && break; sleep 10; done; grep -q '<title>Vlastimir' site.html
-          for f in $(grep -oE 'assets/[^"]+\.(js|css)' site.html) models/neuro.bin; do curl -fsS -o /dev/null "$site$f"; echo "ok $f"; done
           curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/README.md" -o r.md
           for f in $(grep -oE '(src|srcset)="[^"]+"' r.md | sed -E 's/^[^"]*"//;s/"$//' | sort -u); do
             case $f in http*) u=$f;; *) u=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$f;; esac
