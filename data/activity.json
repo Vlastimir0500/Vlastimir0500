@@ -58,6 +58,14 @@
       "pushed_at": "2026-12-11T07:21:27Z"
     },
     {
+      "name": "arborium-rt",
+      "html_url": "https://github.com/Vlastimir0500/arborium-rt",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-31T09:12:14Z"
+    },
+    {
       "name": "arrow",
       "html_url": "https://github.com/Vlastimir0500/arrow",
       "stars": 0,
@@ -106,6 +114,14 @@
       "pushed_at": "2026-12-29T09:53:04Z"
     },
     {
+      "name": "confetti-cannon",
+      "html_url": "https://github.com/Vlastimir0500/confetti-cannon",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-31T09:14:54Z"
+    },
+    {
       "name": "connectome-two-factor-brain",
       "html_url": "https://github.com/Vlastimir0500/connectome-two-factor-brain",
       "stars": 1,
@@ -122,6 +138,38 @@
       "pushed_at": "2026-12-29T10:12:49Z"
     },
     {
+      "name": "DicomPreview",
+      "html_url": "https://github.com/Vlastimir0500/DicomPreview",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Swift",
+      "pushed_at": "2026-12-31T06:19:03Z"
+    },
+    {
+      "name": "discord-intl",
+      "html_url": "https://github.com/Vlastimir0500/discord-intl",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Rust",
+      "pushed_at": "2026-12-31T09:16:26Z"
+    },
+    {
+      "name": "distrax",
+      "html_url": "https://github.com/Vlastimir0500/distrax",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-31T07:57:50Z"
+    },
+    {
+      "name": "dm_hamiltonian_dynamics_suite",
+      "html_url": "https://github.com/Vlastimir0500/dm_hamiltonian_dynamics_suite",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-31T08:03:02Z"
+    },
+    {
       "name": "dowhy",
       "html_url": "https://github.com/Vlastimir0500/dowhy",
       "stars": 0,
@@ -136,6 +184,70 @@
       "forks": 0,
       "primary_language": "TypeScript",
       "pushed_at": "2026-12-29T17:08:53Z"
+    },
+    {
+      "name": "embedded-app-sdk",
+      "html_url": "https://github.com/Vlastimir0500/embedded-app-sdk",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-31T08:57:38Z"
+    },
+    {
+      "name": "enterprise-api",
+      "html_url": "https://github.com/Vlastimir0500/enterprise-api",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-31T06:56:48Z"
+    },
+    {
+      "name": "erlpack",
+      "html_url": "https://github.com/Vlastimir0500/erlpack",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Cython",
+      "pushed_at": "2026-12-31T09:14:05Z"
+    },
+    {
+      "name": "eslint-traverse",
+      "html_url": "https://github.com/Vlastimir0500/eslint-traverse",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "JavaScript",
+      "pushed_at": "2026-12-31T09:24:21Z"
+    },
+    {
+      "name": "ex_hash_ring",
+      "html_url": "https://github.com/Vlastimir0500/ex_hash_ring",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Elixir",
+      "pushed_at": "2026-12-31T09:01:37Z"
+    },
+    {
+      "name": "ferminet",
+      "html_url": "https://github.com/Vlastimir0500/ferminet",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-31T07:57:56Z"
+    },
+    {
+      "name": "focus-rings",
+      "html_url": "https://github.com/Vlastimir0500/focus-rings",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-31T08:52:27Z"
+    },
+    {
+      "name": "gen_registry",
+      "html_url": "https://github.com/Vlastimir0500/gen_registry",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Elixir",
+      "pushed_at": "2026-12-31T09:24:21Z"
     },
     {
       "name": "gluonts",
@@ -242,6 +354,14 @@
       "pushed_at": "2026-12-11T11:56:23Z"
     },
     {
+      "name": "manifold",
+      "html_url": "https://github.com/Vlastimir0500/manifold",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Elixir",
+      "pushed_at": "2026-07-07T13:21:48Z"
+    },
+    {
       "name": "mc-ad-greeks",
       "html_url": "https://github.com/Vlastimir0500/mc-ad-greeks",
       "stars": 1,
@@ -288,6 +408,14 @@
       "forks": 0,
       "primary_language": "C++",
       "pushed_at": "2026-12-13T02:49:20Z"
+    },
+    {
+      "name": "perceptual",
+      "html_url": "https://github.com/Vlastimir0500/perceptual",
+      "stars": 1,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-31T09:26:37Z"
     },
     {
       "name": "progpy",
@@ -338,6 +466,14 @@
       "pushed_at": "2026-09-18T04:08:53Z"
     },
     {
+      "name": "react-dnd-accessible-backend",
+      "html_url": "https://github.com/Vlastimir0500/react-dnd-accessible-backend",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "TypeScript",
+      "pushed_at": "2026-12-31T09:25:48Z"
+    },
+    {
       "name": "real-return-tail-index",
       "html_url": "https://github.com/Vlastimir0500/real-return-tail-index",
       "stars": 1,
@@ -354,12 +490,36 @@
       "pushed_at": "2026-12-28T05:24:25Z"
     },
     {
+      "name": "SimpleAST",
+      "html_url": "https://github.com/Vlastimir0500/SimpleAST",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Kotlin",
+      "pushed_at": "2026-12-31T08:49:43Z"
+    },
+    {
       "name": "SMCPy",
       "html_url": "https://github.com/Vlastimir0500/SMCPy",
       "stars": 0,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": "2026-12-28T05:33:22Z"
+    },
+    {
+      "name": "sorted_set_nif",
+      "html_url": "https://github.com/Vlastimir0500/sorted_set_nif",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Elixir",
+      "pushed_at": "2026-12-31T09:18:04Z"
+    },
+    {
+      "name": "synjax",
+      "html_url": "https://github.com/Vlastimir0500/synjax",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Python",
+      "pushed_at": "2026-12-31T08:10:10Z"
     },
     {
       "name": "torchquantum",
@@ -402,9 +562,17 @@
       "pushed_at": "2026-12-29T16:50:48Z"
     },
     {
+      "name": "tsui",
+      "html_url": "https://github.com/Vlastimir0500/tsui",
+      "stars": 0,
+      "forks": 0,
+      "primary_language": "Go",
+      "pushed_at": "2026-12-31T06:16:24Z"
+    },
+    {
       "name": "Vlastimir0500",
       "html_url": "https://github.com/Vlastimir0500/Vlastimir0500",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "primary_language": "Python",
       "pushed_at": null
@@ -419,6 +587,13 @@
     }
   ],
   "commits": [
+    {
+      "repo": "tsui",
+      "sha": "deeb6b51a1f6f1916ea7cf22c9ec48c1880e7686",
+      "date": "2026-12-30T07:24:47Z",
+      "title": "menus: keep devices visible when the owner name is missing (#52)",
+      "url": "https://github.com/Vlastimir0500/tsui/commit/deeb6b51a1f6f1916ea7cf22c9ec48c1880e7686"
+    },
     {
       "repo": "dtale",
       "sha": "a5807972d5d2eadabd34ee0095df9b82f52d537c",
@@ -462,6 +637,13 @@
       "url": "https://github.com/Vlastimir0500/MORPH/commit/e5104e9e7d44d1c77405f868ea3bc299da9915de"
     },
     {
+      "repo": "discord-intl",
+      "sha": "f50156f1c8298e0b6d12ebb2a7e4142f741c1c45",
+      "date": "2026-12-20T19:53:23Z",
+      "title": "v0.37.0 - Use non-global interning for variable names",
+      "url": "https://github.com/Vlastimir0500/discord-intl/commit/f50156f1c8298e0b6d12ebb2a7e4142f741c1c45"
+    },
+    {
       "repo": "TROPIC",
       "sha": "193d1a9afb71c73c810addbc85749f69cb9e908b",
       "date": "2026-12-20T12:11:19Z",
@@ -495,6 +677,13 @@
       "date": "2026-12-12T02:45:03Z",
       "title": "Add additional exception handling test and fix for resource_limited_n…",
       "url": "https://github.com/Vlastimir0500/oneTBB/commit/15c12ba92ed93343bfd67ca062a0bd1c18bc4178"
+    },
+    {
+      "repo": "arborium-rt",
+      "sha": "ce2471c2c8d8aeb60a57b69b26397f90fcb9bfea",
+      "date": "2026-12-11T23:47:20Z",
+      "title": "Bump @discord/arborium-rt-wasm to 0.1.13",
+      "url": "https://github.com/Vlastimir0500/arborium-rt/commit/ce2471c2c8d8aeb60a57b69b26397f90fcb9bfea"
     },
     {
       "repo": "arrow",
@@ -539,6 +728,13 @@
       "url": "https://github.com/Vlastimir0500/Vlastimir0500.github.io/commit/9c85709c50f5f329bee96af624752123f688be61"
     },
     {
+      "repo": "distrax",
+      "sha": "41d0da58e81294a9e36800e3e77a7a5c9cf57ff5",
+      "date": "2026-11-11T16:26:01Z",
+      "title": "Migrate usage of mock to unittest.mock",
+      "url": "https://github.com/Vlastimir0500/distrax/commit/41d0da58e81294a9e36800e3e77a7a5c9cf57ff5"
+    },
+    {
       "repo": "hardcaml",
       "sha": "d9da179ea12228a0e3f7c1358fedec2ab8971f73",
       "date": "2026-11-03T17:53:45Z",
@@ -581,6 +777,13 @@
       "url": "https://github.com/Vlastimir0500/incr_map/commit/8abacaa17592c0a7224abbd6bfce3bc1d0ef3125"
     },
     {
+      "repo": "embedded-app-sdk",
+      "sha": "b5f47744b50161610c7841cb2986a87041db061d",
+      "date": "2026-10-27T23:10:59Z",
+      "title": "feat!: migrate remaining commands to schema (#377)",
+      "url": "https://github.com/Vlastimir0500/embedded-app-sdk/commit/b5f47744b50161610c7841cb2986a87041db061d"
+    },
+    {
       "repo": "progpy",
       "sha": "69d625fff76f554f83b43f4f3cc55d6b59eb0f0f",
       "date": "2026-10-23T16:25:45Z",
@@ -600,6 +803,13 @@
       "date": "2026-10-15T20:04:34Z",
       "title": "ConvokitAI PR (#359)",
       "url": "https://github.com/Vlastimir0500/ConvoKit/commit/91a1df0143668d8e0017f932f97ac878e53b91fa"
+    },
+    {
+      "repo": "ferminet",
+      "sha": "e9d5a604d15c617864e7caefd948d87453b01ae6",
+      "date": "2026-10-15T10:46:15Z",
+      "title": "Match custom_jvp primal and JVP output structures and dtypes in loss …",
+      "url": "https://github.com/Vlastimir0500/ferminet/commit/e9d5a604d15c617864e7caefd948d87453b01ae6"
     },
     {
       "repo": "mc-ad-greeks",
@@ -644,6 +854,13 @@
       "url": "https://github.com/Vlastimir0500/apod-api/commit/90a9ca6be5faad936af33f33a2909f09fb23dbd6"
     },
     {
+      "repo": "focus-rings",
+      "sha": "cc4b8a2f1d33ae1f36091a546d8bb55daaa0d40b",
+      "date": "2026-09-11T15:27:46Z",
+      "title": "[ci] bump node version and clear NODE_AUTH_TOKEN for OIDC publishing",
+      "url": "https://github.com/Vlastimir0500/focus-rings/commit/cc4b8a2f1d33ae1f36091a546d8bb55daaa0d40b"
+    },
+    {
       "repo": "connectome-two-factor-brain",
       "sha": "3f85a0319578a8f8c0c357ddc54164fd35438ca0",
       "date": "2026-09-07T03:42:29Z",
@@ -679,6 +896,13 @@
       "url": "https://github.com/Vlastimir0500/anesthetic/commit/783878fbdd36e6a6825fa744d477be9d998812b5"
     },
     {
+      "repo": "SimpleAST",
+      "sha": "048671be1b59e127d1951fab9b04e01bd6a127a1",
+      "date": "2026-08-25T20:15:22Z",
+      "title": "Add additional languages alternatives to be consistent with desktop c…",
+      "url": "https://github.com/Vlastimir0500/SimpleAST/commit/048671be1b59e127d1951fab9b04e01bd6a127a1"
+    },
+    {
       "repo": "netneurotools",
       "sha": "49f83c023022ab606581cb10aec6a6282a306c48",
       "date": "2026-07-31T22:48:38Z",
@@ -707,6 +931,13 @@
       "url": "https://github.com/Vlastimir0500/hardcaml_xilinx/commit/266390f750b49a97a1030ff8d318adb664187170"
     },
     {
+      "repo": "manifold",
+      "sha": "73045259fd1c749bdf96449cf64c55cf81a01fab",
+      "date": "2026-07-07T13:21:46Z",
+      "title": "Mark logger an an 'extra' application",
+      "url": "https://github.com/Vlastimir0500/manifold/commit/73045259fd1c749bdf96449cf64c55cf81a01fab"
+    },
+    {
       "repo": "torchquantum",
       "sha": "8dc3255c51477dd4c28892049571df032c77e2ff",
       "date": "2026-07-06T00:02:16Z",
@@ -721,6 +952,20 @@
       "url": "https://github.com/Vlastimir0500/pygmtools/commit/5b7b3f84a34528e455a6df6404822c306aa45dc1"
     },
     {
+      "repo": "eslint-traverse",
+      "sha": "3311c3a781ed2205a5dbce7a919871b61415aeb2",
+      "date": "2026-05-22T14:18:20Z",
+      "title": "fix: declare @types/eslint and @types/estree as optional peer deps so…",
+      "url": "https://github.com/Vlastimir0500/eslint-traverse/commit/3311c3a781ed2205a5dbce7a919871b61415aeb2"
+    },
+    {
+      "repo": "sorted_set_nif",
+      "sha": "6ba93bf7d46635e3b35bb282339a1271784d0cbe",
+      "date": "2026-05-13T23:58:11Z",
+      "title": "Merge pull request #40 from discord/sanchda/ssn_lto",
+      "url": "https://github.com/Vlastimir0500/sorted_set_nif/commit/6ba93bf7d46635e3b35bb282339a1271784d0cbe"
+    },
+    {
       "repo": "heracles-ql",
       "sha": "bb6385cffa5b6081b8ecfb840394ce9f5c30e5fc",
       "date": "2026-05-08T20:23:52Z",
@@ -728,11 +973,32 @@
       "url": "https://github.com/Vlastimir0500/heracles-ql/commit/bb6385cffa5b6081b8ecfb840394ce9f5c30e5fc"
     },
     {
+      "repo": "synjax",
+      "sha": "52dc8fffa988a51b7e52a87acd5071cdf6167138",
+      "date": "2026-02-20T13:51:44Z",
+      "title": "No public description",
+      "url": "https://github.com/Vlastimir0500/synjax/commit/52dc8fffa988a51b7e52a87acd5071cdf6167138"
+    },
+    {
+      "repo": "DicomPreview",
+      "sha": "dd15910401a918c665879b7fe0a17a8769f05169",
+      "date": "2026-01-19T21:32:13Z",
+      "title": "Merge pull request #1 from neuralink/lgarbarini/fix-github-links",
+      "url": "https://github.com/Vlastimir0500/DicomPreview/commit/dd15910401a918c665879b7fe0a17a8769f05169"
+    },
+    {
       "repo": "PyBloqs",
       "sha": "f49db333314c56b68d170417a40e06f19aad5de7",
       "date": "2025-10-23T14:40:08Z",
       "title": "Merge pull request #175 from man-group/rspencer01-v-1-4-3",
       "url": "https://github.com/Vlastimir0500/PyBloqs/commit/f49db333314c56b68d170417a40e06f19aad5de7"
+    },
+    {
+      "repo": "erlpack",
+      "sha": "2a4c0e832f3cd4e07c92d4baec326a631ed50f59",
+      "date": "2025-10-17T20:12:24Z",
+      "title": "Merge pull request #64 from IAmJSD/patch-1",
+      "url": "https://github.com/Vlastimir0500/erlpack/commit/2a4c0e832f3cd4e07c92d4baec326a631ed50f59"
     },
     {
       "repo": "treeffuser",
@@ -749,11 +1015,60 @@
       "url": "https://github.com/Vlastimir0500/scikit-beam/commit/dbe344435f6b12749104b868f7e251624acee565"
     },
     {
+      "repo": "enterprise-api",
+      "sha": "0cc45a7d6acbd192c6a8f20273e89a99275b0f58",
+      "date": "2025-08-04T17:14:12Z",
+      "title": "Add overage_rate_limited",
+      "url": "https://github.com/Vlastimir0500/enterprise-api/commit/0cc45a7d6acbd192c6a8f20273e89a99275b0f58"
+    },
+    {
+      "repo": "confetti-cannon",
+      "sha": "6616b1af1dbc031c0e8ef1b60799739000df526f",
+      "date": "2025-04-12T02:43:44Z",
+      "title": "version bump",
+      "url": "https://github.com/Vlastimir0500/confetti-cannon/commit/6616b1af1dbc031c0e8ef1b60799739000df526f"
+    },
+    {
+      "repo": "ex_hash_ring",
+      "sha": "627589b32a1bb98064bb31474bf82a3a8eb81c5c",
+      "date": "2025-04-03T19:59:54Z",
+      "title": "Merge pull request #18 from discord/fix-docs-build",
+      "url": "https://github.com/Vlastimir0500/ex_hash_ring/commit/627589b32a1bb98064bb31474bf82a3a8eb81c5c"
+    },
+    {
+      "repo": "react-dnd-accessible-backend",
+      "sha": "33f1b493e6c2101f4d6f6a4c31ac2d092fd3a45d",
+      "date": "2023-09-25T17:59:47Z",
+      "title": "v2.1.0 - Return focus to drag element when a drag ends",
+      "url": "https://github.com/Vlastimir0500/react-dnd-accessible-backend/commit/33f1b493e6c2101f4d6f6a4c31ac2d092fd3a45d"
+    },
+    {
       "repo": "tslumen",
       "sha": "d1738ed63c9ba8f2222cc6353630b42d9e1b9867",
       "date": "2022-11-22T16:44:39Z",
       "title": "Initial commit for tslumen",
       "url": "https://github.com/Vlastimir0500/tslumen/commit/d1738ed63c9ba8f2222cc6353630b42d9e1b9867"
+    },
+    {
+      "repo": "gen_registry",
+      "sha": "c14d3503efa1e2c9b4aaee55a23b1afa909b0f41",
+      "date": "2022-10-11T18:16:11Z",
+      "title": "Preparing for v1.3.0 release (#11)",
+      "url": "https://github.com/Vlastimir0500/gen_registry/commit/c14d3503efa1e2c9b4aaee55a23b1afa909b0f41"
+    },
+    {
+      "repo": "perceptual",
+      "sha": "b797bf0e1ea018396bca743a950b0272ee2c6794",
+      "date": "2021-12-29T05:37:01Z",
+      "title": "really sync the copy",
+      "url": "https://github.com/Vlastimir0500/perceptual/commit/b797bf0e1ea018396bca743a950b0272ee2c6794"
+    },
+    {
+      "repo": "dm_hamiltonian_dynamics_suite",
+      "sha": "345a1a53aa7bb47691834ded4319b6fe975adac8",
+      "date": "2021-11-10T14:58:11Z",
+      "title": "BEGIN_PUBLIC\\nInitial commit.\\nEND_PUBLIC\\n",
+      "url": "https://github.com/Vlastimir0500/dm_hamiltonian_dynamics_suite/commit/345a1a53aa7bb47691834ded4319b6fe975adac8"
     },
     {
       "repo": "lcso",
@@ -877,9 +1192,11 @@
       "2026-12-26": 0,
       "2026-12-27": 0,
       "2026-12-28": 16,
-      "2026-12-29": 73
+      "2026-12-29": 73,
+      "2026-12-30": 0,
+      "2026-12-31": 56
     }
   },
   "stale": false,
-  "last_success": "2026-12-30T14:27:58Z"
+  "last_success": "2027-01-01T15:03:20Z"
 }
