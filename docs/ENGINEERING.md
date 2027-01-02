@@ -1,70 +1,57 @@
-# Building Vlastimir Terminal
+# How the terminal is built
 
-The public interface is [the profile README](../README.md). Images, observations, project evidence and renderers live in this repository. A visitor can read the project results and follow the evidence links using ordinary GitHub Markdown.
+The README is a single paragraph of image tiles laid edge to edge. GitHub strips CSS and scripts, so each tile carries its own animation: AVIF or WebP for rendered scenes, CSS inside SVG for the terminal.
 
-## Offline build
+| Directory | Contents |
+| --- | --- |
+| `render/` | Offline artwork: black-hole ray tracer, terrain, astronaut scene, six models, encoder |
+| `pipeline/` | Market data, charts, portrait, navigation, footer, README builder, validator |
+| `assets/` | Rendered tiles and fonts |
+| `config/` | Instruments and the account whose avatar is drawn |
+| `terminal-live` branch | Market panel, ticker, footer and snapshot; one commit, replaced at each refresh |
+| `archive/` | The first README |
 
-Use Python 3.12 and install the two render dependencies once. The commands below run from the repository root. Each generator also runs independently.
+## Rendered scenes
+
+**Black hole.** `render/blackhole.py` integrates the photon orbit equation u″ = −u + (3/2)u² for every pixel with a fourth-order Runge–Kutta step. An orbit stays in one plane, so its crossings of the disk plane fall at known angles, and the direct image, the secondary image and the photon ring all follow. Gas moves with a Keplerian profile. Two cross-faded advection phases keep the texture from winding up and close the loop at 20 seconds. Redshift and Doppler factors are computed and then softened, and the disk colour is artistic. The hole does not spin.
+
+**Landscape.** `render/terrain.py` builds a height field on a camera-centred polar grid, so detail is even on screen. `render/landscape.py` models the astronaut and lights the scene from the disk's side; it is path traced in Cycles. Breathing, weight shift, head movement and light flicker are periodic over the loop. The camera drifts by less than a pixel per frame. Every fourth frame is path traced, and the frames between are motion-compensated from both neighbours. No dust is shown: nothing in the scene would lift it in a vacuum.
+
+The banner moves so slowly that ordinary encoding shows at the loop point: encoders blend the keyframe with its successors and spend least on the last frames. `render/loopenc.c` drives libaom directly and makes both ends the most exact part of the clip. `render/check_loops.py` decodes every file and rejects a seam larger than an ordinary step.
+
+**Models.** `render/models.py` holds all six. Loops are 12 seconds at 15 frames per second. Where an object turns through part of a circle, its geometry repeats at that angle, so the seam is exact.
 
 ```sh
-python -m pip install -r requirements.txt
-python scripts/generate_portrait.py
-python scripts/render_blackhole.py
-python scripts/generate_topology.py
-python scripts/generate_projects.py
-python scripts/generate_project_mobile.py
-python scripts/generate_ticker.py
-python scripts/generate_activity.py
-python scripts/build_readme.py
-python -m unittest discover -s tests -v
-python scripts/validate_assets.py
+blender -b --factory-startup -P render/models.py -- quantum frames/quantum 0 180 1 --samples 28
+python render/encode.py models quantum frames/quantum
 ```
 
-The default commands use committed inputs. Add `--links` to the validator for an online check of external README links. The portrait and topology generators accept `--braille PATH` for a monochrome text study. The black-hole and topology renderers accept `--poster` for a quick static render.
+The cortex needs `--brain FILE`, an extracted surface of the Colin27 template.
 
-| File or directory | Purpose |
-| --- | --- |
-| `config/theme.json` | Event Horizon Spectrum, type stacks, terminal dimensions and motion timings |
-| `config/optics.json` | Camera, sampling, frame sizes and loop timing |
-| `config/projects.json` | Reviewed project names, repository links, status, results and pinned evidence |
-| `config/profile.json` | Identity, portfolio link and package inventory |
-| `scripts/project_data/` | Reduced layout geometry, archived observations and layout attribution |
-| `data/` | Last successful market and GitHub observations with UTC timestamps |
-| `assets/` | Delivered artwork, including still alternatives beside each animation |
-| `archive/` | Original README and first-generation portrait workflow |
+## Market data
 
-## The instruments
-
-**Astrophysics.** A fourth-order Runge–Kutta integrator tabulates null orbits in spherical Schwarzschild geometry. Rays intersect thin disk layers to form primary and secondary disk images. Periodic plasma patterns, an asymmetric emission transfer and bloom give the rotating disk its appearance. The displayed inclination is an illustration parameter. A full Kerr metric, plasma dynamics and radiative transfer are outside the model.
-
-**Identity.** The original 460 × 460 illustrated GitHub avatar matches the repository image byte-for-byte. Bilateral smoothing, local contrast, gamma correction and serpentine Floyd–Steinberg diffusion quantize its luminance. A 136-sample grid maps the resulting levels to round, subpixel-positioned vector dots. Its reconstruction settles after two seconds. The original GitHub image has SHA-256 `f36d6240ea7bf07c8a9999bb5db00f08405eafd384933e517622a6c62d4f2550`. [Avatar source](https://avatars.githubusercontent.com/u/308704130?v=4)
-
-**Hardware.** The MORPH generator projects top-cell routing-density maps from four GDS layers into a stack. The per-layer texture comes from the routed design. Layer spacing and moving signals explain the architecture. The published M6 verification figures and the later layout artifact have separate evidence links. To regenerate the compact maps, pass the downloaded `tt_submission` ZIP to `scripts/extract_morph_layout.py`. The extractor checks the GDS SHA-256. The extracted material carries the upstream Apache 2.0 license. [CI artifact](https://github.com/Vlastimir0500/MORPH/actions/runs/44727701671) · [License](../scripts/project_data/MORPH-LICENSE.txt)
-
-**Project figures.** The Adaptive-DRST figure plots archived error and risk ranks. Q-CyberSelect compares feature-selection methods on the same split. Prompt Shield diagrams the documented screening pipeline. The Hawkes panel reconstructs candles and imbalance from archived trades and order-book updates. Its intensity kernel is illustrative. The tail and Greeks exhibits distinguish explanatory models from published observations. Each module links its evidence in the README. To re-extract project observations from pinned sources, run `python scripts/extract_project_data.py`.
-
-**Mathematics.** A perspective-projected Möbius strip shares the plate with a Klein immersion, a 4D cube projection, a numerically integrated Lorenz trajectory, a power-eight Mandelbulb, Poincaré disk geodesics and a Flamm embedding. The atlas and optical scene use an indexed color palette for GIF delivery.
-
-## Data and updates
-
-The six EUR pairs come from the ECB’s daily reference series. Each percentage compares two consecutive published observations. Sparklines show up to twenty reference dates. The ECB publishes on working days. A successful fetch can still flag old observations as stale. Dates in the files remain authoritative between refreshes. [ECB data](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml) · [ECB reuse terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html)
-
-GitHub supplies the public repository list, primary languages, received stars, forks, latest default-branch commits and published releases. The committed initial calendar comes from GitHub’s public contribution table. Scheduled updates query the GitHub GraphQL contribution calendar with the Actions token. The calendar follows GitHub’s contribution rules. Primary-language bars count repositories. Recent commit headlines can include work by contributors other than the profile owner. [GraphQL contribution collection](https://docs.github.com/en/graphql/reference/objects#contributionscollection)
-
-| Workflow | UTC schedule | Refresh |
+| Instrument | Source | Frequency |
 | --- | --- | --- |
-| `update-markets.yml` | 16:43 Monday–Friday | ECB cache, ticker, market chart and dependent README assets |
-| `update-research.yml` | 06:23 Monday, Wednesday and Friday | GitHub cache, calendar, feed and dependent README assets |
-| `validate-profile.yml` | Push, pull request, manual | Tests, asset validation and an offline rebuild of the lightweight outputs |
+| 2, 10 and 30 year yields | U.S. Treasury par curve | Daily |
+| WTI, Brent, Henry Hub | EIA spot prices via FRED | Daily, a few days behind |
+| EUR/USD, GBP/USD, USD/JPY, USD/INR | ECB reference rates | Daily |
 
-A failed fetch retains the last good observation time and marks the cache stale. Retries respect short quota waits. The two writers share a concurrency group per branch and commit only changed outputs. The manual refresh entry points are `python scripts/generate_ticker.py --refresh` and `python scripts/generate_activity.py --refresh`. The latter reads `GITHUB_TOKEN` from the environment. GitHub schedules workflows from the default branch. The local review branch can be used to inspect every generated file before publication.
+Only series whose publishers permit reuse are published here. Index values and exchange feeds are left out because their owners restrict redistribution or their terms could not be confirmed.
 
-## Presentation and recovery
+These sources publish one value a day and no volume. Each candle covers one ISO week: first, highest, lowest and last daily observation. It is not an intraday range. The bars under the candles show the weekly range. Nothing is interpolated.
 
-The profile uses local SVG image documents, native GIFs, Markdown links and responsive `picture` elements. The small-screen sources rearrange the identity and dashboard panels. The static alternatives honor the reduced-motion media query where the GitHub client supports it. Browsers without SVG animation support use the underlying SVG drawing. Commands and initialization messages are presentation sequences. All scientific computation happens during asset generation.
+The workflow asks for a refresh every 15 minutes and contacts each provider about once an hour. GitHub may start scheduled jobs late or skip them, and its image proxy may hold a copy for several minutes, so the panel prints the time of its last successful check. The chart labels its replay as historical and marks the latest observation with its date.
 
-The Arch Linux mark uses the official symbol outline from the standard scalable logo. Arch Linux retains its trademark. [Official artwork](https://archlinux.org/art/) · [Trademark policy](https://terms.archlinux.org/docs/trademark-policy/)
+Each source fails on its own. A failed source keeps its last verified values, their original dates and a stale flag. If every source fails, the panel turns red and keeps the old time. NYSE and LSE status follows rule-based calendars with holidays and early closes. Unscheduled closures are not known to it. No API key is used.
 
-The original README is available in [the backup](../archive/README.pre-terminal.md) and at Git commit `576136a6e2de818158cf0bf9309cf4f4ebf95021`. The original banner, avatar, ASCII portrait and Fastfetch assets remain in the repository. The previous scheduled ASCII workflow is archived. Its unpinned Pillow installation, action tags, external auto-commit action, third-party typing animation, Shields badges, two statistics services and visitor counter belonged to the earlier design.
+## Portrait
 
-Seven featured modules have publicly accessible evidence. The review excluded RETECO because the public repository inventory contained no matching project. The profile links the owner’s verified GitHub Pages portfolio. The old Discord invite could not be verified. Current workstation specifications and private activity figures were unavailable.
+A daily job hashes the current avatar. If it changed, `pipeline/generate_portrait.py` separates the subject, converts luminance to a dot matrix and an ASCII field, and commits the result.
+
+## Checks
+
+```sh
+python -m unittest discover -s tests
+python pipeline/build_readme.py --check
+python pipeline/validate_assets.py
+```

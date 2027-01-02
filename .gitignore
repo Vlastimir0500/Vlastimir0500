@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
 .venv/
+assets/live/
+data/market_snapshot.json

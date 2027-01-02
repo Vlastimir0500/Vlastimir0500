@@ -1,0 +1,18 @@
+{
+  "weeks": 110,
+  "window": 64,
+  "sma": [10, 30],
+  "featured": ["US10Y", "WTI", "USDINR"],
+  "instruments": [
+    {"symbol": "US10Y", "name": "TREASURY 10Y PAR YIELD", "source": "treasury", "column": "10 Yr", "unit": "%", "digits": 2},
+    {"symbol": "US2Y", "name": "TREASURY 2Y PAR YIELD", "source": "treasury", "column": "2 Yr", "unit": "%", "digits": 2},
+    {"symbol": "US30Y", "name": "TREASURY 30Y PAR YIELD", "source": "treasury", "column": "30 Yr", "unit": "%", "digits": 2},
+    {"symbol": "WTI", "name": "WTI CRUDE SPOT", "source": "fred", "series": "DCOILWTICO", "unit": "$", "digits": 2},
+    {"symbol": "BRENT", "name": "BRENT CRUDE SPOT", "source": "fred", "series": "DCOILBRENTEU", "unit": "$", "digits": 2},
+    {"symbol": "HHGAS", "name": "HENRY HUB GAS SPOT", "source": "fred", "series": "DHHNGSP", "unit": "$", "digits": 2},
+    {"symbol": "EURUSD", "name": "EURO / US DOLLAR", "source": "ecb", "base": "EUR", "quote": "USD", "unit": "", "digits": 4},
+    {"symbol": "GBPUSD", "name": "POUND / US DOLLAR", "source": "ecb", "base": "GBP", "quote": "USD", "unit": "", "digits": 4},
+    {"symbol": "USDJPY", "name": "US DOLLAR / YEN", "source": "ecb", "base": "USD", "quote": "JPY", "unit": "", "digits": 2},
+    {"symbol": "USDINR", "name": "US DOLLAR / RUPEE", "source": "ecb", "base": "USD", "quote": "INR", "unit": "", "digits": 3}
+  ]
+}

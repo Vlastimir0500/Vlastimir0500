@@ -10,3 +10,10 @@
 *.gif binary
 *.png binary
 archive/README.pre-terminal.md -text -whitespace
+*.webp binary
+*.avif binary
+*.woff2 binary
+*.ttf binary
+render/cache/** -text
+*.sh text eol=lf
+*.npz binary
