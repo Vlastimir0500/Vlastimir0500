@@ -132,7 +132,7 @@ jobs:
           f = sorted(Path("frames/banner").glob("*.png")); g = [cv2.imread(str(p)).astype(np.float32) for p in f]; d = [float(abs(g[k] - g[(k + 1) % 300]).mean()) for k in range(300)]
           print("source: seam", round(d[299], 2), "largest step", round(max(d[:299]), 2)); assert d[299] <= 1.35 * max(d[:299])
           P
-          for s in 0 -4 -8 -12; do CRF_SHIFT=$s python render/encode.py banner frames/banner; python render/check_loops.py singularity && exit 0; done; exit 1
+          for s in 0 -2 -4; do CRF_SHIFT=$s python render/encode.py banner frames/banner; python render/check_loops.py singularity && exit 0; done; exit 1
       - name: Loops and frame counts
         run: python render/check_loops.py
       - name: Assets, README and unit tests

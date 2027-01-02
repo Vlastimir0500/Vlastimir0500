@@ -68,8 +68,8 @@ def render(raw, out):
     im = cv2.resize(im, (460, 460), interpolation=cv2.INTER_AREA); mask = subject_mask(im); t = tone(im) * mask
     made = []
     for mobile in (False, True):
-        W, H = (392, 384) if not mobile else (212, 330)
-        x0, y0, pw, ph = (16, 14, 360, 326) if not mobile else (8, 8, 196, 282)
+        W, H = (392, 384) if not mobile else (210, 330)   # 210:476 is the README's 30.625:69.375 split
+        x0, y0, pw, ph = (16, 14, 360, 326) if not mobile else (8, 8, 194, 282)
         a = t[:, :] if not mobile else t
         aspect = pw / ph; cw = min(460, int(460 * aspect)) if aspect < 1 else 460; ch = int(cw / aspect); cx = min(460 - cw, max(0, int(.55 * 460 - cw / 2)))
         a = a[0:ch, cx:cx + cw]; nx = 104 if not mobile else 62; ny = round(nx / aspect); g = sample(a, nx, ny); p = pw / nx; m = sample(mask[0:ch, cx:cx + cw], nx, ny)

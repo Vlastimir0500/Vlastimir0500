@@ -118,7 +118,7 @@ def panel(snap, out):
     desc = ". ".join(f"{i['name'].title()} {money(i, i['price'])}, {moved(i)}, observed {i['observed']}" for i in ins) + f". Checked {when:%Y-%m-%d %H:%M} UTC"
     write(out / "market-panel.svg", document(W, H, desc, b, css_slots(n, w)))
     # mobile tile: the same story at 240 CSS pixels
-    W, H = 474, 330; x, y, w, h = 12, 128, 372, 148; b = [rect(3, 3, W - 8, H - 6, "none", "line")]
+    W, H = 476, 330; x, y, w, h = 12, 128, 372, 148; b = [rect(3, 3, W - 8, H - 6, "none", "line")]
     for k, i in enumerate(ins):
         g, _ = chart(i, x, y, w, h, 32, k, n, True); d, p = change(i); c = "green" if d >= 0 else "red"
         b.append(f'<g class="i{k}"' + (' opacity="0"' if k else "") + ">" + rect(14, 19, 17, 17, SWATCH[k]) + text(40, 36, i["symbol"], 25) + text(W - 16, 36, moved(i), 25, c, "end") + text(14, 78, money(i, i["price"]), 34, "white") + text(14, 110, i["name"], 20, "grey") + g + "</g>")

@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CSS = "body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.5 sans-serif}article{padding:16px}img{max-width:100%;box-sizing:content-box;border-style:none}"
 PROBE = """<script>async function go(){const out={};for(const f of document.querySelectorAll('iframe')){const d=f.contentDocument,a=d.querySelector('p').getBoundingClientRect(),rows={};
 for(let n=0;n<400&&[...d.images].some(i=>!i.complete);n++)await new Promise(r=>setTimeout(r,100));
-const imgs=[...d.images].map(i=>{const r=i.getBoundingClientRect();(rows[Math.round(r.top)]??=[]).push(r.width);return[i.currentSrc.split('/').pop(),i.naturalWidth]});
-out[f.id]={width:a.width,overflow:d.documentElement.scrollWidth-d.documentElement.clientWidth,rows:Object.entries(rows).map(([t,w])=>[+t,w.length,w.reduce((x,y)=>x+y,0)]),height:a.height,imgs}}
+const imgs=[...d.images].map(i=>{const r=i.getBoundingClientRect();(rows[Math.round(r.top)]??=[]).push([r.width,r.height]);return[i.currentSrc.split('/').pop(),i.naturalWidth]});
+out[f.id]={width:a.width,overflow:d.documentElement.scrollWidth-d.documentElement.clientWidth,rows:Object.entries(rows).map(([t,w])=>[+t,w.length,w.reduce((x,y)=>x+y[0],0),Math.max(...w.map(y=>y[1]))-Math.min(...w.map(y=>y[1]))]),height:a.height,imgs}}
 document.title='done';const p=document.createElement('pre');p.id='r';p.textContent=JSON.stringify(out);document.body.append(p)}addEventListener('load',()=>setTimeout(go,500))</script>"""
 
 
@@ -44,7 +44,8 @@ def main(chrome, live, shot=None):
         if broken: bad.append(f"{name}: not displayed: {broken}")
         if v["overflow"] > 0: bad.append(f"{name}: overflows by {v['overflow']} px")
         if [r[1] for r in sorted(rows)] != [1, 4, 2, 1, 3, 3, 1]: bad.append(f"{name}: tiles per row {[r[1] for r in sorted(rows)]}")
-        for top, n, w in rows:
+        for top, n, w, step in rows:
+            if step > .6: bad.append(f"{name}: tiles in the row at {top} differ by {step:.1f} px in height")
             if abs(w - v["width"]) > 1.5: bad.append(f"{name}: row at {top} is {w:.1f} of {v['width']:.1f} px wide")
         if name == "phone" and not all("-mobile." in i for i, _ in v["imgs"]): bad.append("phone: a desktop image was chosen")
         print(name, f"{v['width']:.0f}x{v['height']:.0f} px,", len(v["imgs"]), "images,", len(rows), "rows,", sum(i.endswith(".avif") for i, _ in v["imgs"]), "AVIF")
