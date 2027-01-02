@@ -9,7 +9,7 @@ The README is a single paragraph of image tiles laid edge to edge. GitHub strips
 | `assets/` | Rendered tiles and fonts |
 | `config/` | Instruments and the account whose avatar is drawn |
 | `terminal-live` branch | Market panel, ticker, footer and snapshot; one commit, replaced at each refresh |
-| `archive/` | Earlier READMEs |
+| `archive/` | The first README |
 
 ## Rendered scenes
 
