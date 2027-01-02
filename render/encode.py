@@ -32,21 +32,33 @@ def webp(frames, p, fps, quality):
     im[0].save(p, save_all=True, append_images=im[1:], duration=[b - a for a, b in zip(at, at[1:])], loop=0, quality=quality, method=4, kmin=0, kmax=1)
 
 
-def encode(frames, out, fps, crf, quality, fine=False):
-    """frames: list of uint8 BGR arrays. Single keyframe AVIF keeps the loop seamless and small. WebP is the fallback, at half the frame rate.
+def seamless(frames, p, fps, cq):
+    """AVIF for slow scenes full of texture. An ordinary encode spends least on the first and last frames and blends the keyframe with its
+    successors, so the two meet with a visible jump. render/loopenc.c (needs a C compiler and libaom) makes both ends the most exact part."""
+    h, w = frames[0].shape[:2]; ff = imageio_ffmpeg.get_ffmpeg_exe()
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t); subprocess.run(["cc", "-O2", "-Wall", str(ROOT / "render/loopenc.c"), "-o", str(t / "loopenc"), "-laom"], check=True)
+        subprocess.run([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p10le", "-f", "rawvideo", str(t / "in.yuv")], input=b"".join(f.tobytes() for f in frames), check=True)
+        with open(t / "in.yuv", "rb") as i, open(t / "out.ivf", "wb") as o: subprocess.run([str(t / "loopenc"), *map(str, (w, h, fps, len(frames), cq, 1, 12, 20, 4))], stdin=i, stdout=o, check=True)
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(t / "out.ivf"), "-c", "copy", "-loop", "0", str(p)], check=True)
 
-    fine: for slow scenes full of texture. The first and last frames carry unrelated coding errors, and where the scene itself hardly moves
-    that difference shows as a jump. A fine quantiser in 10 bits keeps it below the motion, and WebP stores complete frames."""
+
+def encode(frames, out, fps, crf, quality, fine=False):
+    """frames: list of uint8 BGR arrays. Single keyframe AVIF keeps the loop seamless and small. WebP is the fallback, at half the frame rate."""
+    if fine:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if ".avif" in ONLY: seamless(frames, out.with_suffix(".avif"), fps, crf + int(os.environ.get("CRF_SHIFT", 0)))
+        if ".webp" in ONLY: webp(frames[::2], out.with_suffix(".webp"), fps / 2, quality)
+        print(out.stem, *(f"{out.with_suffix(e).stat().st_size / 1e6:.2f} MB{e}" for e in ONLY), flush=True); return
     h, w = frames[0].shape[:2]; out.parent.mkdir(parents=True, exist_ok=True); ff = imageio_ffmpeg.get_ffmpeg_exe(); raw = b"".join(f.tobytes() for f in frames)
     src = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"]
     color = ["-vf", "scale=out_color_matrix=bt709:out_range=tv", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-colorspace", "bt709"]
-    jobs = [src + color + ["-c:v", "libaom-av1", "-pix_fmt", "yuv420p10le" if fine else "yuv420p", "-cpu-used", "4", "-crf", str(crf + int(os.environ.get("CRF_SHIFT", 0))), "-b:v", "0", "-g", "9999", "-row-mt", "1", "-tiles", "2x1", "-threads", "8", "-loop", "0", str(out.with_suffix(".avif"))],
+    jobs = [src + color + ["-c:v", "libaom-av1", "-pix_fmt", "yuv420p", "-cpu-used", "4", "-crf", str(crf + int(os.environ.get("CRF_SHIFT", 0))), "-b:v", "0", "-g", "9999", "-row-mt", "1", "-tiles", "2x1", "-threads", "8", "-loop", "0", str(out.with_suffix(".avif"))],
             src + ["-vf", f"select=not(mod(n\\,2)),setpts=N/({fps / 2}*TB)", "-r", str(fps / 2), "-c:v", "libwebp_anim", "-pix_fmt", "yuv420p", "-quality", str(quality), "-compression_level", "3", "-loop", "0", str(out.with_suffix(".webp"))]]
-    jobs = [j for j in jobs if Path(j[-1]).suffix in ONLY and not (fine and j[-1].endswith(".webp"))]
+    jobs = [j for j in jobs if Path(j[-1]).suffix in ONLY]
     ps = [subprocess.Popen(j, stdin=subprocess.PIPE) for j in jobs]
     import threading
     th = [threading.Thread(target=lambda p=p: (p.stdin.write(raw), p.stdin.close())) for p in ps]; [t.start() for t in th]
-    if fine and ".webp" in ONLY: webp(frames[::2], out.with_suffix(".webp"), fps / 2, quality)
     [t.join() for t in th]
     if any(p.wait() for p in ps): raise SystemExit(f"Encoding failed: {out}")
     print(out.stem, *(f"{out.with_suffix(e).stat().st_size / 1e6:.2f} MB{e}" for e in (".avif", ".webp")), flush=True)
@@ -68,9 +80,9 @@ def models(name, d, out):
 
 
 def banner(d, out):
-    fr = read(d); encode(fr, out / "singularity", FPS, 8, 38, fine=True)
+    fr = read(d); encode(fr, out / "singularity", FPS, 20, 38, fine=True)
     # mobile: a tighter crop with its own title, so the name stays legible at 340 CSS pixels
-    small = [cv2.resize(f, (720, 259), interpolation=cv2.INTER_AREA) for f in fr]; encode(small, out / "singularity-mobile", FPS, 6, 50, fine=True)
+    small = [cv2.resize(f, (720, 259), interpolation=cv2.INTER_AREA) for f in fr]; encode(small, out / "singularity-mobile", FPS, 20, 50, fine=True)
 
 
 def inbetween(d):

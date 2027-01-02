@@ -17,7 +17,7 @@ The README is a single paragraph of image tiles laid edge to edge. GitHub strips
 
 **Landscape.** `render/terrain.py` builds a height field on a camera-centred polar grid, so detail is even on screen. `render/landscape.py` models the astronaut and lights the scene from the disk's side; it is path traced in Cycles. Breathing, weight shift, head movement and light flicker are periodic over the loop. The camera drifts by less than a pixel per frame. Every fourth frame is path traced, and the frames between are motion-compensated from both neighbours. No dust is shown: nothing in the scene would lift it in a vacuum.
 
-The banner is encoded as 10-bit AV1 with a fine quantiser. Its scene moves so slowly that, at ordinary quality, the unrelated coding errors of the first and last frames would show as a jump when the loop restarts. `render/check_loops.py` decodes every file and rejects a seam larger than an ordinary step.
+The banner moves so slowly that ordinary encoding shows at the loop point: encoders blend the keyframe with its successors and spend least on the last frames. `render/loopenc.c` drives libaom directly and makes both ends the most exact part of the clip. `render/check_loops.py` decodes every file and rejects a seam larger than an ordinary step.
 
 **Models.** `render/models.py` holds all six. Loops are 12 seconds at 15 frames per second. Where an object turns through part of a circle, its geometry repeats at that angle, so the seam is exact.
 
